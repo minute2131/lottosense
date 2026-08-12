@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LottoSense UK – Lottery Analysis & Number Generator</title>
+  <meta name="description" content="Statistically analyse UK Lotto and Set For Life historical draw data. Generate number selections using frequency, gap, and smart-mix algorithms. For entertainment only.">
+  <meta name="keywords" content="UK Lotto, Set For Life, lottery numbers, prediction tool, hot cold numbers, number generator">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="LottoSense UK – Lottery Analysis Tool">
+  <meta property="og:description" content="Analyse UK Lotto & Set For Life historical data. Hot/cold numbers, gap analysis, smart number generator.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts (preconnect for speed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="logo" aria-label="LottoSense UK Home">
+        <span class="logo-icon" aria-hidden="true">🎱</span>
+        <span class="logo-text">LottoSense <span class="logo-uk">UK</span></span>
+      </div>
+
+      <nav class="game-tabs" id="gameTabs" role="tablist" aria-label="Select Lottery Game">
+        <button class="game-tab active" data-game="lotto" id="tabLotto"
+                role="tab" aria-selected="true" aria-controls="mainContent">
+          <span class="tab-dot lotto-dot" aria-hidden="true"></span>UK Lotto
+        </button>
+        <button class="game-tab" data-game="setforlife" id="tabSfl"
+                role="tab" aria-selected="false" aria-controls="mainContent">
+          <span class="tab-dot sfl-dot" aria-hidden="true"></span>Set For Life
+        </button>
+        <button class="game-tab" data-game="euromillions" id="tabEm"
+                role="tab" aria-selected="false" aria-controls="mainContent">
+          <span class="tab-dot em-dot" aria-hidden="true"></span>EuroMillions
+        </button>
+        <button class="game-tab" data-game="powerball" id="tabPb"
+                role="tab" aria-selected="false" aria-controls="mainContent">
+          <span class="tab-dot pb-dot" aria-hidden="true"></span>Powerball
+          <span class="tab-new-badge">NEW</span>
+        </button>
+      </nav>
+
+      <div class="disclaimer-badge" role="note" aria-label="Disclaimer: For entertainment only">
+        ⚠️ Entertainment Only
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ HERO ════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-label="Next draw countdown">
+    <div class="hero-content">
+      <div class="hero-game-label" id="heroGameLabel" aria-live="polite">UK Lotto</div>
+      <h1 class="hero-title">Smart Lottery Analysis</h1>
+      <p class="hero-subtitle">
+        Statistically-informed number selection powered by historical draw data
+      </p>
+
+      <div class="next-draw-card" role="timer" aria-live="off" aria-atomic="true">
+        <span class="next-draw-label">Next Draw</span>
+        <span class="next-draw-info" id="nextDrawInfo">Calculating…</span>
+        <div class="countdown" aria-label="Countdown to next draw">
+          <div class="countdown-unit">
+            <span id="cdDays" aria-label="Days">00</span>
+            <span aria-hidden="true">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <span id="cdHours" aria-label="Hours">00</span>
+            <span aria-hidden="true">Hours</span>
+          </div>
+          <div class="countdown-unit">
+            <span id="cdMins" aria-label="Minutes">00</span>
+            <span aria-hidden="true">Mins</span>
+          </div>
+          <div class="countdown-unit">
+            <span id="cdSecs" aria-label="Seconds">00</span>
+            <span aria-hidden="true">Secs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Showcase: Latest Winning Result & Weekly Prediction side-by-side -->
+    <div class="hero-showcase">
+      <!-- Latest Winning Result Card -->
+      <div class="hero-card hero-latest-card">
+        <div class="hero-card-header">
+          <span class="hero-card-badge badge-latest">🏆 Latest Winning Result</span>
+          <span class="hero-card-date" id="latestDrawDateLabel">Draw on --</span>
+        </div>
+        <div class="hero-balls" id="latestBalls" aria-label="Latest winning numbers" role="img"></div>
+        <div class="hero-card-footer">
+          <span class="match-notice-badge" id="latestMatchNotice" style="display:none"></span>
+          <span class="hero-balls-disclaimer">Official numbers from recent draw</span>
+        </div>
+      </div>
+
+      <!-- Weekly Elite Prediction Card (2 Entry Lines) -->
+      <div class="hero-card hero-prediction-card">
+        <div class="hero-card-header">
+          <span class="hero-card-badge badge-elite">🤖 AI Predicted Entries (2 Lines)</span>
+          <span class="hero-card-date" id="nextDrawDateLabel">Next Draw</span>
+        </div>
+        <div class="hero-lines-wrapper">
+          <div class="prediction-line-box">
+            <span class="prediction-line-label">Line 1 (Top Probability):</span>
+            <div class="hero-balls" id="heroBalls" aria-label="Line 1 Prediction" role="img"></div>
+          </div>
+          <div class="prediction-line-box">
+            <span class="prediction-line-label">Line 2 (High-Affinity):</span>
+            <div class="hero-balls" id="heroBallsLine2" aria-label="Line 2 Prediction" role="img"></div>
+          </div>
+        </div>
+        <div class="hero-card-footer">
+          <span class="hero-balls-disclaimer">🎯 2 Recommended Entry Lines per Draw &middot; Strict Likelihood &amp; Affinity</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MAIN CONTENT ═════════════════════════════════════════════════════════ -->
+  <div id="mainContent">
+
+    <!-- Section navigation -->
+    <nav class="section-nav" id="sectionNav" role="tablist" aria-label="Analysis sections">
+      <button class="section-btn active" data-section="stats"     id="btnStats"
+              role="tab" aria-selected="true">📊 Statistics</button>
+      <button class="section-btn"        data-section="generator" id="btnGenerator"
+              role="tab" aria-selected="false">🔮 Generator</button>
+      <button class="section-btn"        data-section="history"   id="btnHistory"
+              role="tab" aria-selected="false">📅 History</button>
+      <button class="section-btn"        data-section="checker"   id="btnChecker"
+              role="tab" aria-selected="false">🧮 My Numbers</button>
+      <button class="section-btn"        data-section="trackrecord" id="btnTrackrecord"
+              role="tab" aria-selected="false">🎯 Matched Predictions</button>
+    </nav>
+
+    <main class="main" id="mainArea">
+
+      <!-- ── STATISTICS SECTION ─────────────────────────────────────────── -->
+      <section class="content-section active" id="sectionStats"
+               role="tabpanel" aria-labelledby="btnStats">
+
+        <!-- Summary cards -->
+        <div class="stat-cards" role="list" aria-label="Summary statistics">
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">📊</div>
+            <div class="stat-card-value" id="statTotalDraws">—</div>
+            <div class="stat-card-label">Total Draws Analysed</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">🔥</div>
+            <div class="stat-card-value" id="statHottestNum">—</div>
+            <div class="stat-card-label">Hottest Number</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">❄️</div>
+            <div class="stat-card-value" id="statColdestNum">—</div>
+            <div class="stat-card-label">Coldest Number</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">📆</div>
+            <div class="stat-card-value" id="statMostOverdue">—</div>
+            <div class="stat-card-label">Most Overdue</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">🤖</div>
+            <div class="stat-card-value" id="statAiStatus">10k Sims</div>
+            <div class="stat-card-label">Offline AI (0% API)</div>
+          </div>
+        </div>
+
+        <!-- Range selector -->
+        <div class="range-selector" role="group" aria-label="Analysis range">
+          <span class="range-label">Analyse last:</span>
+          <button class="range-btn" data-range="50"  id="range50">50 Draws</button>
+          <button class="range-btn active" data-range="100" id="range100">100 Draws</button>
+          <button class="range-btn" data-range="all" id="rangeAll">All Draws</button>
+        </div>
+
+        <!-- Frequency chart -->
+        <div class="glass-card">
+          <h2 class="card-title">Number Frequency</h2>
+          <p class="card-subtitle">
+            How often each ball has been drawn — <span style="color:var(--gold)">■ Hot</span>
+            (above avg) · <span style="color:#8b5cf6">■ Normal</span> · <span style="color:#3b82f6">■ Cold</span> (below avg)
+          </p>
+          <div class="chart-container" role="img" aria-label="Number frequency bar chart">
+            <canvas id="frequencyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Hot & Cold -->
+        <div class="two-col">
+          <div class="glass-card">
+            <h2 class="card-title">🔥 Hot Numbers</h2>
+            <p class="card-subtitle">Top 10 most frequently drawn</p>
+            <div class="number-list" id="hotNumbers" role="list" aria-label="Hot numbers list"></div>
+          </div>
+          <div class="glass-card">
+            <h2 class="card-title">❄️ Cold Numbers</h2>
+            <p class="card-subtitle">Top 10 least frequently drawn</p>
+            <div class="number-list" id="coldNumbers" role="list" aria-label="Cold numbers list"></div>
+          </div>
+        </div>
+
+        <!-- Gap analysis -->
+        <div class="glass-card">
+          <h2 class="card-title">⏳ Gap Analysis — Overdue Numbers</h2>
+          <p class="card-subtitle">
+            Draws since each number last appeared, sorted by longest gap.
+            <span style="color:var(--gold)">Gold</span> = most overdue ·
+            <span style="color:#3b82f6">Blue</span> = recently drawn
+          </p>
+          <div class="gap-grid" id="gapGrid" role="list" aria-label="Gap analysis grid"></div>
+        </div>
+
+        <!-- Distributions -->
+        <div class="two-col">
+          <div class="glass-card">
+            <div class="card-header-flex">
+              <h2 class="card-title">📐 Odd / Even Split</h2>
+              <span class="card-badge-tag" id="oddEvenSummaryBadge">Ratio —</span>
+            </div>
+            <p class="card-subtitle">Across all main balls in selected draws</p>
+            <div class="split-stats-row">
+              <div class="split-stat-box odd-box">
+                <span class="split-label">Odd Numbers</span>
+                <span class="split-val" id="valOddCount">—</span>
+                <span class="split-pct" id="valOddPct">—%</span>
+              </div>
+              <div class="split-stat-box even-box">
+                <span class="split-label">Even Numbers</span>
+                <span class="split-val" id="valEvenCount">—</span>
+                <span class="split-pct" id="valEvenPct">—%</span>
+              </div>
+            </div>
+            <div class="chart-container-sm" role="img" aria-label="Odd even distribution chart">
+              <canvas id="oddEvenChart"></canvas>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="card-header-flex">
+              <h2 class="card-title">📏 High / Low Split</h2>
+              <span class="card-badge-tag" id="highLowSummaryBadge">Midpoint —</span>
+            </div>
+            <p class="card-subtitle">Below / above midpoint of ball range</p>
+            <div class="split-stats-row">
+              <div class="split-stat-box low-box">
+                <span class="split-label" id="labelLowRange">Low</span>
+                <span class="split-val" id="valLowCount">—</span>
+                <span class="split-pct" id="valLowPct">—%</span>
+              </div>
+              <div class="split-stat-box high-box">
+                <span class="split-label" id="labelHighRange">High</span>
+                <span class="split-val" id="valHighCount">—</span>
+                <span class="split-pct" id="valHighPct">—%</span>
+              </div>
+            </div>
+            <div class="chart-container-sm" role="img" aria-label="High low distribution chart">
+              <canvas id="highLowChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Common pairs -->
+        <div class="glass-card">
+          <h2 class="card-title">🔗 Most Common Pairs</h2>
+          <p class="card-subtitle">Number combinations that appear most frequently together</p>
+          <div class="pairs-list" id="pairsList" role="list" aria-label="Common number pairs"></div>
+        </div>
+
+      </section>
+
+      <!-- ── GENERATOR SECTION ──────────────────────────────────────────── -->
+      <section class="content-section" id="sectionGenerator"
+               role="tabpanel" aria-labelledby="btnGenerator">
+
+        <div class="generator-header">
+          <h2 class="section-title">🔮 Number Generator</h2>
+          <p class="section-subtitle">
+            Choose a strategy below and generate your lines.
+            <strong>For entertainment only — no algorithm can predict lottery outcomes.</strong>
+          </p>
+        </div>
+
+        <!-- Strategy selection -->
+        <div class="strategy-grid" id="strategyGrid" role="radiogroup" aria-label="Generation strategy">
+          <button class="strategy-card" data-strategy="hot"
+                  role="radio" aria-checked="false" id="stratHot">
+            <div class="strategy-icon" aria-hidden="true">🔥</div>
+            <div class="strategy-name">Hot Numbers</div>
+            <div class="strategy-desc">Favours frequently drawn numbers</div>
+          </button>
+          <button class="strategy-card" data-strategy="cold"
+                  role="radio" aria-checked="false" id="stratCold">
+            <div class="strategy-icon" aria-hidden="true">❄️</div>
+            <div class="strategy-name">Cold Numbers</div>
+            <div class="strategy-desc">Favours overdue numbers</div>
+          </button>
+          <button class="strategy-card" data-strategy="balanced"
+                  role="radio" aria-checked="false" id="stratBalanced">
+            <div class="strategy-icon" aria-hidden="true">⚖️</div>
+            <div class="strategy-name">Balanced</div>
+            <div class="strategy-desc">Mixed odd/even and high/low spread</div>
+          </button>
+          <button class="strategy-card" data-strategy="smart"
+                  role="radio" aria-checked="false" id="stratSmart">
+            <div class="strategy-icon" aria-hidden="true">🧠</div>
+            <div class="strategy-name">Smart Mix</div>
+            <div class="strategy-desc">Frequency + gap analysis combined</div>
+          </button>
+          <button class="strategy-card active" data-strategy="elite"
+                  role="radio" aria-checked="true" id="stratElite">
+            <div class="strategy-icon" aria-hidden="true">👑</div>
+            <div class="strategy-name">Elite Pick</div>
+            <div class="strategy-desc">All dimensions: frequency, gaps, pairs, balance filters</div>
+          </button>
+        </div>
+
+        <div class="generator-controls">
+          <div class="lines-control">
+            <label for="linesCount" id="linesLabel">Number of Lines</label>
+            <div class="lines-input" role="group" aria-labelledby="linesLabel">
+              <button class="lines-btn" id="linesDown" aria-label="Decrease lines">−</button>
+              <span id="linesCount" aria-live="polite" aria-atomic="true">5</span>
+              <button class="lines-btn" id="linesUp" aria-label="Increase lines">+</button>
+            </div>
+          </div>
+          <button class="generate-btn" id="generateBtn" aria-label="Generate lottery numbers">
+            <span class="generate-btn-icon" aria-hidden="true">✨</span> Generate Numbers
+          </button>
+        </div>
+
+        <!-- Generated lines appear here -->
+        <div class="generated-lines" id="generatedLines" role="list" aria-live="polite"
+             aria-label="Generated number lines"></div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-box" role="note">
+          <h3>⚠️ Important Disclaimer</h3>
+          <p>
+            These numbers are generated using <strong>statistical analysis of historical data</strong>
+            and are for <strong>entertainment purposes only</strong>. Each lottery draw is an
+            independent random event — past results have absolutely no influence on future draws.
+            Playing the lottery involves financial risk. Please play responsibly and within your means.
+          </p>
+          <div class="responsible-links">
+            <a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">
+              BeGambleAware.org
+            </a>
+            <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener noreferrer">
+              GamCare.org.uk
+            </a>
+            <span class="helpline">National Gambling Helpline: <strong>0808 8020 133</strong></span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── HISTORY SECTION ────────────────────────────────────────────── -->
+      <section class="content-section" id="sectionHistory"
+               role="tabpanel" aria-labelledby="btnHistory">
+
+        <div class="glass-card">
+          <h2 class="card-title">📅 Full Draw History</h2>
+          <div class="history-controls">
+            <input type="search" id="historySearch" class="search-input"
+                   placeholder="Filter by date or number…"
+                   aria-label="Filter draw history">
+            <span class="history-count" id="historyCount" aria-live="polite"></span>
+          </div>
+          <div class="history-table-wrap">
+            <table class="history-table" id="historyTable"
+                   aria-label="Historical draw results">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Numbers Drawn</th>
+                  <th scope="col" id="extraBallHeader">Bonus Ball</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" id="pagination" aria-label="History pages"></nav>
+        </div>
+
+      </section>
+
+      <!-- ── CHECKER SECTION ────────────────────────────────────────────── -->
+      <section class="content-section" id="sectionChecker"
+               role="tabpanel" aria-labelledby="btnChecker">
+
+        <div class="glass-card">
+          <h2 class="card-title">🧮 Check My Numbers</h2>
+          <p class="card-subtitle">
+            Enter your regular numbers to see how they would have performed in past draws
+          </p>
+
+          <div class="checker-input-area" id="checkerInputArea">
+            <div class="checker-label" id="checkerLabel">Enter 6 numbers (1–59):</div>
+
+            <div class="ball-inputs" id="ballInputs" role="group" aria-label="Your lottery numbers"></div>
+
+            <div class="checker-extra" id="checkerExtra">
+              <label>
+                <input type="checkbox" id="includeBonusCheck" aria-label="Include bonus ball in check">
+                Also match <span id="extraBallName">Bonus Ball</span>?
+              </label>
+              <input type="number" id="bonusInput" class="bonus-number-input"
+                     placeholder="Bonus" min="1" max="59"
+                     aria-label="Bonus ball number" style="display:none">
+            </div>
+
+            <button class="check-btn" id="checkBtn">🔍 Check Numbers</button>
+          </div>
+
+          <div class="checker-results" id="checkerResults" style="display:none"
+               aria-live="polite" aria-atomic="true">
+            <div class="checker-summary" id="checkerSummary"></div>
+            <div class="checker-best-match" id="checkerBestMatch"></div>
+            <div class="checker-match-list" id="checkerMatchList"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── TRACK RECORD SECTION ────────────────────────────────────────── -->
+      <section class="content-section" id="sectionTrackRecord"
+               role="tabpanel" aria-labelledby="btnTrackRecord">
+
+        <!-- Summary metric cards -->
+        <div class="stat-cards" role="list" aria-label="Prediction track record metrics">
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">📅</div>
+            <div class="stat-card-value" id="trackTotalDraws">—</div>
+            <div class="stat-card-label">Draws Backtested</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">🎯</div>
+            <div class="stat-card-value" id="trackTotalMatches">—</div>
+            <div class="stat-card-label">Total Balls Matched</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">📈</div>
+            <div class="stat-card-value" id="trackHitRate">—</div>
+            <div class="stat-card-label">Prediction Hit Rate</div>
+          </div>
+          <div class="stat-card" role="listitem">
+            <div class="stat-card-icon" aria-hidden="true">🏆</div>
+            <div class="stat-card-value" id="trackBestMatch">—</div>
+            <div class="stat-card-label">Best Single Match</div>
+          </div>
+        </div>
+
+        <!-- Matched Predictions List -->
+        <div class="glass-card">
+          <h2 class="card-title">🎯 Matched Predictions vs Official Results</h2>
+          <p class="card-subtitle">
+            Historical audit comparing AI model predictions against official winning draw numbers
+          </p>
+          <div id="trackRecordList" class="track-record-list"></div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <p>
+      <strong>LottoSense UK</strong> is an independent statistical analysis tool.
+      It is not affiliated with The National Lottery, Camelot Group, or Allwyn Entertainment.
+      Results are based on simulated historical data and are for entertainment purposes only.
+    </p>
+    <p>
+      Please gamble responsibly. If you're concerned about your gambling, contact:&nbsp;
+      <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>
+      &nbsp;|&nbsp;
+      <a href="https://www.gamcare.org.uk"    target="_blank" rel="noopener">GamCare.org.uk</a>
+      &nbsp;|&nbsp;
+      National Helpline: <strong>0808 8020 133</strong>
+    </p>
+  </footer>
+
+  <!-- ══ SCRIPTS (order matters) ═════════════════════════════════════════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/track-record.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

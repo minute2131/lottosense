@@ -1,0 +1,87 @@
+{
+  "lotto": {
+    "results": [
+      {
+        "date": "2026-08-08",
+        "numbers": [
+          14,
+          18,
+          26,
+          45,
+          50,
+          53
+        ],
+        "bonus": 43,
+        "source": "live"
+      }
+    ],
+    "last_fetched": "2026-08-12T12:48:20.755689+00:00",
+    "count": 1
+  },
+  "setforlife": {
+    "results": [
+      {
+        "date": "2026-08-10",
+        "numbers": [
+          1,
+          14,
+          30,
+          34,
+          46
+        ],
+        "lifeball": 3,
+        "source": "live"
+      },
+      {
+        "date": "2026-08-06",
+        "numbers": [
+          3,
+          4,
+          5,
+          18,
+          37
+        ],
+        "lifeball": 6,
+        "source": "live"
+      }
+    ],
+    "last_fetched": "2026-08-12T12:48:20.976216+00:00",
+    "count": 2
+  },
+  "euromillions": {
+    "results": [
+      {
+        "date": "2026-08-11",
+        "numbers": [
+          3,
+          11,
+          17,
+          46,
+          48
+        ],
+        "stars": [
+          1,
+          2
+        ],
+        "source": "live"
+      },
+      {
+        "date": "2026-08-07",
+        "numbers": [
+          26,
+          29,
+          35,
+          38,
+          47
+        ],
+        "stars": [
+          1,
+          2
+        ],
+        "source": "live"
+      }
+    ],
+    "last_fetched": "2026-08-12T12:48:21.197012+00:00",
+    "count": 2
+  }
+}
