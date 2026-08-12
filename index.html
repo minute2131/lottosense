@@ -22,7 +22,1190 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 
   <!-- Styles -->
-  <link rel="stylesheet" href="./css/styles.css">
+  <style>
+/* ─────────────────────────────────────────────────────────────────────────────
+   LOTTOSENSE UK  –  APPLE PRODUCT DESIGN SYSTEM & THEME
+   Pure Apple Aesthetic · Titanium Midnight · SF Pro Typography · Glassmorphism
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ══ Design Tokens (Apple Theme) ═══════════════════════════════════════════ */
+:root {
+  /* Backgrounds: Pure Apple Titanium Dark */
+  --bg:           #000000;
+  --bg2:          #161617;
+  --surface:      rgba(255, 255, 255, 0.05);
+  --surface-h:    rgba(255, 255, 255, 0.09);
+  --border:       rgba(255, 255, 255, 0.12);
+  --border-h:     rgba(255, 255, 255, 0.28);
+
+  /* Apple Signature Colors */
+  --apple-blue:   #2997ff;
+  --apple-blue-d: #0071e3;
+  --apple-silver: #f5f5f7;
+  --apple-gray:   #86868b;
+  --apple-green:  #30d158;
+  --apple-gold:   #ff9f0a;
+  --apple-red:    #ff453a;
+  --apple-purple: #bf5af2;
+
+  /* Game Accents */
+  --lotto:        #0071e3;
+  --lotto-light:  #2997ff;
+  --lotto-glow:   rgba(41, 151, 255, 0.35);
+
+  --sfl:          #30d158;
+  --sfl-light:    #66d98b;
+  --sfl-glow:     rgba(48, 209, 88, 0.35);
+
+  --gold:         #ff9f0a;
+  --gold-light:   #ffd60a;
+
+  /* Status */
+  --hot:          #ff9f0a;
+  --cold:         #2997ff;
+  --overdue:      #ff453a;
+
+  /* Text */
+  --text-primary:   #f5f5f7;
+  --text-secondary: #a1a1a6;
+  --text-muted:     #86868b;
+
+  /* Radii & Shadows */
+  --radius-sm:  10px;
+  --radius-md:  14px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+  --radius-pill: 980px;
+
+  --shadow-sm:  0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md:  0 8px 30px rgba(0,0,0,0.5);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.7);
+
+  --transition: 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* Dynamic accent */
+  --accent:       var(--lotto);
+  --accent-light: var(--lotto-light);
+  --accent-glow:  var(--lotto-glow);
+}
+
+/* ══ Reset & Base ══════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  letter-spacing: -0.015em;
+}
+
+a { color: var(--apple-blue); text-decoration: none; transition: var(--transition); }
+a:hover { opacity: 0.85; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+input, select { font-family: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333336; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #55555a; }
+
+/* ══ Background Subtle Ambient Mesh (Apple Style) ══════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(41, 151, 255, 0.10) 0%, transparent 75%),
+    radial-gradient(ellipse 40% 30% at 85% 80%, rgba(48, 209, 88, 0.05) 0%, transparent 75%),
+    radial-gradient(ellipse 50% 35% at 15% 70%, rgba(191, 90, 242, 0.06) 0%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══ HEADER (Apple Translucent Nav) ═════════════════════════════════════════ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(22, 22, 23, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.logo-icon { font-size: 1.3rem; }
+
+.logo-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.025em;
+}
+
+.logo-uk {
+  color: var(--apple-blue);
+  font-weight: 800;
+}
+
+/* Game tabs in header */
+.game-tabs {
+  display: flex;
+  gap: 0.35rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.game-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.game-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.game-tab.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lotto-dot { background: var(--apple-blue); box-shadow: 0 0 8px var(--apple-blue); }
+.sfl-dot   { background: var(--apple-green); box-shadow: 0 0 8px var(--apple-green); }
+.em-dot    { background: var(--apple-gold);  box-shadow: 0 0 8px var(--apple-gold); }
+.pb-dot    { background: var(--apple-red);   box-shadow: 0 0 8px var(--apple-red); }
+
+.tab-new-badge {
+  font-size: 0.58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--apple-red);
+  color: #fff;
+  padding: 0.1rem 0.4rem;
+  border-radius: 99px;
+  margin-left: 2px;
+}
+
+.disclaimer-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--apple-silver);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* ══ HERO (Apple Store Headline Section) ════════════════════════════════════ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 3.5rem 1.5rem 2.5rem;
+  background: linear-gradient(180deg, #161617 0%, #000000 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 1;
+}
+
+.hero-content {
+  max-width: 720px;
+  z-index: 2;
+}
+
+.hero-game-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+  transition: var(--transition);
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #f5f5f7;
+  line-height: 1.08;
+  margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.45;
+}
+
+/* Next Draw Card */
+.next-draw-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.1rem 2.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.next-draw-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.next-draw-info {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.countdown {
+  display: flex;
+  gap: 1rem;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.countdown-unit span:first-child {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.countdown-unit span:last-child {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Floating balls container */
+.hero-balls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Hero Showcase Dual Cards (Apple Titanium Style) */
+.hero-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 960px;
+  z-index: 2;
+  margin-top: 0.5rem;
+}
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.5rem 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-md);
+  transition: transform 0.25s var(--transition), border-color 0.25s var(--transition);
+}
+
+.hero-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-lines-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  align-items: center;
+}
+
+.prediction-line-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+}
+
+.prediction-line-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--apple-silver);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-card-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.badge-latest {
+  background: rgba(48, 209, 88, 0.15);
+  color: #66d98b;
+  border: 1px solid rgba(48, 209, 88, 0.35);
+}
+
+.badge-elite {
+  background: rgba(41, 151, 255, 0.15);
+  color: #64b2ff;
+  border: 1px solid rgba(41, 151, 255, 0.35);
+}
+
+.hero-card-date {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hero-card-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.hero-balls-disclaimer {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.match-notice-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--apple-gold);
+  background: rgba(255, 159, 10, 0.15);
+  border: 1px solid rgba(255, 159, 10, 0.35);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+/* ══ SECTION NAV (Apple Segmented Pill Bar) ═════════════════════════════════ */
+.section-nav {
+  display: flex;
+  gap: 0.35rem;
+  padding: 1rem 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.section-btn {
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.section-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.section-btn.active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+}
+
+/* ══ MAIN CONTENT ══════════════════════════════════════════════════════════ */
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.content-section {
+  display: none;
+  animation: appleFadeIn 0.35s var(--transition);
+}
+
+.content-section.active { display: block; }
+
+@keyframes appleFadeIn {
+  from { opacity: 0; transform: scale(0.99) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ══ GLASS CARD (Apple Store Card) ═════════════════════════════════════════ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+/* ══ STAT CARDS ════════════════════════════════════════════════════════════ */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+
+.stat-card-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.25rem;
+}
+
+.stat-card-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ══ RANGE SELECTOR (Apple Pill Control) ═══════════════════════════════════ */
+.range-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.range-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-right: 0.25rem;
+}
+
+.range-btn {
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.range-btn:hover { border-color: rgba(255, 255, 255, 0.25); color: #fff; }
+
+.range-btn.active {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+  font-weight: 700;
+}
+
+/* ══ CHARTS ════════════════════════════════════════════════════════════════ */
+.chart-container {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
+
+/* ══ LOTTERY BALL COMPONENT (Apple Metallic Spheres) ═══════════════════════ */
+.ball {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.4);
+  letter-spacing: -0.02em;
+  transition: transform 0.2s var(--transition);
+  position: relative;
+}
+
+.ball:hover { transform: scale(1.12); }
+
+.ball-sm {
+  width: 32px;
+  height: 32px;
+  font-size: 0.78rem;
+}
+
+.ball-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 1.1rem;
+}
+
+/* Apple Metallic Sphere Color Gradients (Traffic Light + Apple Blue) */
+.ball-r1  { background: radial-gradient(circle at 35% 35%, #5ac8fa 0%, #0071e3 60%, #004b99 100%); } /* Apple Sky Blue */
+.ball-r2  { background: radial-gradient(circle at 35% 35%, #ff6961 0%, #d70015 60%, #8b0000 100%); } /* Traffic Light Red */
+.ball-r3  { background: radial-gradient(circle at 35% 35%, #30d158 0%, #248a3d 60%, #12471d 100%); } /* Traffic Light Green */
+.ball-r4  { background: radial-gradient(circle at 35% 35%, #ffd60a 0%, #d97706 60%, #804200 100%); } /* Traffic Light Amber Gold */
+.ball-r5  { background: radial-gradient(circle at 35% 35%, #409eff 0%, #005bb5 60%, #003366 100%); } /* Apple Cobalt Sapphire Blue */
+.ball-r6  { background: radial-gradient(circle at 35% 35%, #ff9f0a 0%, #c2410c 60%, #7c2d12 100%); } /* Apple Titanium Orange */
+.ball-bonus { background: radial-gradient(circle at 35% 35%, #ff375f 0%, #b80028 60%, #660014 100%); } /* Crimson Extra */
+.ball-life  { background: radial-gradient(circle at 35% 35%, #64d2ff 0%, #0077a6 60%, #003e57 100%); } /* Cyan Lifeball */
+
+.ball-star {
+  background: radial-gradient(circle at 35% 35%, #ffd60a 0%, #ff9f0a 65%, #b36b00 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 159, 10, 0.4);
+}
+
+.line-separator {
+  width: 2px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 0.35rem;
+  align-self: center;
+  border-radius: 99px;
+}
+
+/* ══ GAP GRID & PAIRS ══════════════════════════════════════════════════════ */
+.gap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.gap-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 0.3rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.gap-cell:hover { border-color: rgba(255, 255, 255, 0.25); }
+
+.gap-num { font-size: 0.9rem; font-weight: 700; color: #fff; }
+.gap-val { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; }
+
+.gap-cell.gap-hot  { border-color: rgba(255, 159, 10, 0.4); background: rgba(255, 159, 10, 0.08); }
+.gap-cell.gap-hot  .gap-val { color: var(--apple-gold); }
+.gap-cell.gap-mid  .gap-val { color: var(--text-muted); }
+.gap-cell.gap-cold { border-color: rgba(41, 151, 255, 0.35); background: rgba(41, 151, 255, 0.08); }
+/* ══ SPLIT STAT BOXES & DISTRIBUTION FIGURES ════════════════════════════════ */
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.card-badge-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--apple-blue);
+  background: rgba(41, 151, 255, 0.12);
+  border: 1px solid rgba(41, 151, 255, 0.3);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.split-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.85rem 0 1.1rem;
+}
+
+.split-stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.odd-box  { border-color: rgba(41, 151, 255, 0.3); background: rgba(41, 151, 255, 0.06); }
+.even-box { border-color: rgba(48, 209, 88, 0.3);  background: rgba(48, 209, 88, 0.06); }
+.low-box  { border-color: rgba(255, 159, 10, 0.3); background: rgba(255, 159, 10, 0.06); }
+.high-box { border-color: rgba(41, 151, 255, 0.3); background: rgba(41, 151, 255, 0.06); }
+
+.split-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.split-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.split-pct {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--apple-silver);
+  margin-top: 0.15rem;
+}
+
+/* Compact Space-Saving Pairs Grid */
+.pairs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 0.5rem;
+  max-height: 210px;
+  overflow-y: auto;
+  padding: 0.25rem 0.35rem 0.25rem 0;
+  margin-top: 0.5rem;
+}
+
+.pairs-list::-webkit-scrollbar { width: 4px; }
+.pairs-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 99px; }
+
+.pair-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.65rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  transition: var(--transition);
+}
+
+.pair-badge:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--apple-blue);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.pair-count {
+  font-size: 0.75rem;
+  background: rgba(41, 151, 255, 0.15);
+  color: var(--apple-blue);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  border: 1px solid rgba(41, 151, 255, 0.3);
+}
+
+/* ══ GENERATOR & STRATEGIES ════════════════════════════════════════════════ */
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.4rem;
+  color: #fff;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.strategy-card {
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.strategy-card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.strategy-card.active {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.strategy-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.strategy-name { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+.strategy-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.35; }
+
+/* Apple Pill Controls */
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.control-label { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
+
+.counter-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-pill);
+}
+
+.btn-counter {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.btn-counter:hover { background: rgba(255, 255, 255, 0.15); }
+
+.counter-val {
+  min-width: 32px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.btn-primary {
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--apple-blue);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(41, 151, 255, 0.35);
+}
+
+.btn-primary:hover {
+  background: #409eff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(41, 151, 255, 0.45);
+}
+
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* Generated Lines Output */
+.lines-output {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.generated-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.generated-line:hover { border-color: rgba(255, 255, 255, 0.22); }
+
+.line-num-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 45px;
+}
+
+.line-balls { display: flex; gap: 0.5rem; align-items: center; }
+
+/* ══ HISTORY TABLE ═════════════════════════════════════════════════════════ */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.draws-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.draws-table th {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+.draws-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.draws-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+/* ══ TRACK RECORD & MATCHED PREDICTIONS ═══════════════════════════════════ */
+.track-record-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.track-record-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  backdrop-filter: blur(20px);
+}
+
+.ball-matched-highlight {
+  box-shadow: 0 0 16px rgba(255, 214, 10, 0.8);
+  border: 2px solid #ffd60a;
+  transform: scale(1.08);
+}
+
+/* ══ TWO-COLUMN & NUMBER LIST (HOT & COLD) ═════════════════════════════════ */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.number-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.num-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.num-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateX(3px);
+}
+
+.num-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.freq-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.freq-bar {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.hot-bar {
+  background: linear-gradient(90deg, #ff9f0a, #ffd60a);
+  box-shadow: 0 0 10px rgba(255, 159, 10, 0.5);
+}
+
+.cold-bar {
+  background: linear-gradient(90deg, #0071e3, #2997ff);
+  box-shadow: 0 0 10px rgba(41, 151, 255, 0.5);
+}
+
+.freq-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 42px;
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══ FOOTER (Apple Style) ══════════════════════════════════════════════════ */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  background: #000;
+}
+
+.footer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ══ MOBILE RESPONSIVE DESIGN SYSTEM (Apple Mobile Experience) ══════════════ */
+@media (max-width: 768px) {
+  .header { height: auto; padding: 0.5rem 0; }
+  .header-inner { flex-direction: column; gap: 0.6rem; padding: 0 0.85rem; }
+  .game-tabs { width: 100%; overflow-x: auto; justify-content: flex-start; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; }
+  .game-tabs::-webkit-scrollbar { display: none; }
+  .game-tab { padding: 0.35rem 0.85rem; font-size: 0.8rem; white-space: nowrap; }
+
+  .hero { padding: 2rem 1rem 1.5rem; }
+  .hero-title { font-size: 1.85rem; }
+  .hero-subtitle { font-size: 0.92rem; }
+  .next-draw-card { padding: 0.85rem 1.25rem; width: 100%; max-width: 340px; }
+  
+  .hero-showcase { grid-template-columns: 1fr; gap: 1rem; }
+  .hero-card { padding: 1.1rem 0.85rem; }
+  .hero-lines-wrapper { gap: 0.85rem; }
+  .prediction-line-box { padding: 0.75rem 0.35rem; }
+
+  .ball { width: 36px; height: 36px; font-size: 0.82rem; }
+  .ball-lg { width: 44px; height: 44px; font-size: 0.95rem; }
+  .ball-sm { width: 28px; height: 28px; font-size: 0.74rem; }
+
+  .section-nav { padding: 0.6rem 0.85rem; overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .section-nav::-webkit-scrollbar { display: none; }
+  .section-btn { padding: 0.45rem 0.95rem; font-size: 0.82rem; }
+
+  .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .stat-card { padding: 0.85rem 0.5rem; }
+  .stat-card-value { font-size: 1.45rem; }
+
+  .two-col { grid-template-columns: 1fr; gap: 1rem; }
+  .num-row { padding: 0.45rem 0.6rem; gap: 0.5rem; }
+
+  .strategy-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .strategy-card { padding: 0.85rem; }
+
+  .chart-container { height: 240px; }
+  .table-wrapper { border-radius: var(--radius-sm); }
+  .draws-table th, .draws-table td { padding: 0.6rem 0.5rem; font-size: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 1.6rem; }
+  .stat-cards { grid-template-columns: 1fr; }
+  .strategy-grid { grid-template-columns: 1fr; }
+  .ball-lg { width: 38px; height: 38px; font-size: 0.85rem; }
+  .hero-balls { gap: 0.4rem; }
+}
+
+</style>
 </head>
 <body>
 
@@ -499,13 +1682,2191 @@
   </footer>
 
   <!-- ══ SCRIPTS (order matters) ═════════════════════════════════════════════ -->
-  <script src="./js/data.js"></script>
-  <script src="./js/analysis.js"></script>
-  <script src="./js/ai-engine.js"></script>
-  <script src="./js/generator.js"></script>
-  <script src="./js/track-record.js"></script>
-  <script src="./js/charts.js"></script>
-  <script src="./js/app.js"></script>
+  <script>
+
+/* === data.js === */
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SEEDED RANDOM NUMBER GENERATOR
+   Deterministic LCG so the "historical" dataset is consistent across page loads.
+   ───────────────────────────────────────────────────────────────────────────── */
+function createRNG(seed) {
+  let s = seed >>> 0;
+  return {
+    next() {
+      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+      return s / 0x100000000;
+    },
+    nextInt(min, max) {
+      return Math.floor(this.next() * (max - min + 1)) + min;
+    }
+  };
+}
+
+function uniqueSorted(rng, count, min, max, exclude = []) {
+  const nums = new Set();
+  let safety = 0;
+  while (nums.size < count && safety++ < 10000) {
+    const n = rng.nextInt(min, max);
+    if (!exclude.includes(n)) nums.add(n);
+  }
+  return [...nums].sort((a, b) => a - b);
+}
+
+function toISO(d) {
+  return d.toISOString().split('T')[0];
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   UK LOTTO  –  6 numbers from 1-59 + Bonus Ball
+   Draw days: Wednesday (3) and Saturday (6)
+   ───────────────────────────────────────────────────────────────────────────── */
+function generateLottoDraws() {
+  const rng = createRNG(31415926);
+  const draws = [];
+  let d = new Date('2024-08-07'); // Wednesday
+
+  while (toISO(d) <= '2026-08-02') {
+    const numbers = uniqueSorted(rng, 6, 1, 59);
+    const bonus = uniqueSorted(rng, 1, 1, 59, numbers)[0];
+    draws.push({ date: toISO(d), numbers, bonus });
+    // Wed→Sat: +3 days; Sat→Wed: +4 days
+    d = new Date(d.getTime() + (d.getDay() === 3 ? 3 : 4) * 86400000);
+  }
+
+  return draws.reverse(); // Most recent first
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SET FOR LIFE  –  5 numbers from 1-47 + Life Ball (1-10)
+   Draw days: Monday (1) and Thursday (4)
+   ───────────────────────────────────────────────────────────────────────────── */
+function generateSflDraws() {
+  const rng = createRNG(27182818);
+  const draws = [];
+  let d = new Date('2024-08-05'); // Monday
+
+  while (toISO(d) <= '2026-07-31') {
+    const numbers = uniqueSorted(rng, 5, 1, 47);
+    const lifeball = rng.nextInt(1, 10);
+    draws.push({ date: toISO(d), numbers, lifeball });
+    // Mon→Thu: +3; Thu→Mon: +4
+    d = new Date(d.getTime() + (d.getDay() === 1 ? 3 : 4) * 86400000);
+  }
+
+  return draws.reverse();
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   UK POWERBALL  –  5 numbers from 1-69 + Powerball (1-26)
+   Draw days: Tuesday (2), Thursday (4), Sunday (0)
+   UK launch: 21 July 2026 (first draw: Tuesday 22 July 2026)
+   ───────────────────────────────────────────────────────────────────────────── */
+function generatePowerballDraws() {
+  return [
+    { date: "2026-08-08", numbers: [5, 9, 35, 54, 63], powerball: 7, source: "official" },
+    { date: "2026-08-05", numbers: [14, 20, 59, 60, 61], powerball: 25, source: "official" },
+    { date: "2026-08-03", numbers: [8, 30, 41, 48, 54], powerball: 4, source: "official" },
+    { date: "2026-08-01", numbers: [6, 17, 27, 48, 50], source: "official", powerball: 5 },
+    { date: "2026-07-29", numbers: [30, 36, 40, 42, 57], powerball: 2, source: "official" },
+    { date: "2026-07-27", numbers: [6, 26, 46, 58, 65], powerball: 25, source: "official" },
+    { date: "2026-07-25", numbers: [3, 4, 24, 36, 47], powerball: 17, source: "official" },
+    { date: "2026-07-22", numbers: [4, 5, 22, 50, 58], powerball: 1, source: "official" },
+    { date: "2026-07-20", numbers: [2, 9, 44, 53, 59], powerball: 8, source: "official" },
+    { date: "2026-07-18", numbers: [9, 14, 44, 50, 56], powerball: 3, source: "official" }
+  ];
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   EUROMILLIONS  –  5 numbers from 1-50 + 2 Lucky Stars (1-12)
+   Draw days: Tuesday (2) and Friday (5)
+   ───────────────────────────────────────────────────────────────────────────── */
+function generateEuromillionsDraws() {
+  const rng = createRNG(57721566);
+  const draws = [];
+  let d = new Date('2024-08-06'); // Tuesday
+
+  while (toISO(d) <= '2026-08-03') {
+    const numbers = uniqueSorted(rng, 5, 1, 50);
+    const stars   = uniqueSorted(rng, 2, 1, 12);
+    draws.push({ date: toISO(d), numbers, stars });
+    // Tue→Fri: +3 days; Fri→Tue: +4 days
+    d = new Date(d.getTime() + (d.getDay() === 2 ? 3 : 4) * 86400000);
+  }
+
+  return draws.reverse();
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   EXPORTED DATA
+   ───────────────────────────────────────────────────────────────────────────── */
+const LOTTO_DATA        = generateLottoDraws();
+const SFL_DATA          = generateSflDraws();
+const POWERBALL_DATA    = generatePowerballDraws();
+const EUROMILLIONS_DATA = generateEuromillionsDraws();
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   GAME CONFIGURATION
+   ───────────────────────────────────────────────────────────────────────────── */
+const GAMES = {
+  lotto: {
+    id:          'lotto',
+    name:        'UK Lotto',
+    badge:       '🎱',
+    mainCount:   6,
+    mainMin:     1,
+    mainMax:     59,
+    extraName:   'Bonus Ball',
+    extraField:  'bonus',
+    extraMin:    1,
+    extraMax:    59,
+    drawDays:    [3, 6],          // Wed=3, Sat=6
+    drawLabel:   'Wednesday & Saturday',
+    drawTime:    { h: 19, m: 45, tz: 'Europe/London' },
+    accentClass: 'accent-lotto',
+    midpoint:    30,              // Low=1-29, High=30-59
+    data:        LOTTO_DATA,
+  },
+  setforlife: {
+    id:          'setforlife',
+    name:        'Set For Life',
+    badge:       '♾️',
+    mainCount:   5,
+    mainMin:     1,
+    mainMax:     47,
+    extraName:   'Life Ball',
+    extraField:  'lifeball',
+    extraMin:    1,
+    extraMax:    10,
+    drawDays:    [1, 4],          // Mon=1, Thu=4
+    drawLabel:   'Monday & Thursday',
+    drawTime:    { h: 20, m: 0, tz: 'Europe/London' },
+    accentClass: 'accent-sfl',
+    midpoint:    24,              // Low=1-23, High=24-47
+    data:        SFL_DATA,
+  },
+  euromillions: {
+    id:          'euromillions',
+    name:        'EuroMillions',
+    badge:       '🌟',
+    mainCount:   5,
+    mainMin:     1,
+    mainMax:     50,
+    extraName:   'Lucky Stars',
+    extraField:  'stars',
+    extraCount:  2,
+    extraMin:    1,
+    extraMax:    12,
+    drawDays:    [2, 5],          // Tue=2, Fri=5
+    drawLabel:   'Tuesday & Friday',
+    drawTime:    { h: 20, m: 45, tz: 'Europe/London' },
+    accentClass: 'accent-em',
+    midpoint:    25,              // Low=1-25, High=26-50
+    data:        EUROMILLIONS_DATA,
+  },
+  powerball: {
+    id:          'powerball',
+    name:        'Powerball',
+    badge:       '⚡',
+    mainCount:   5,
+    mainMin:     1,
+    mainMax:     69,
+    extraName:   'Powerball',
+    extraField:  'powerball',
+    extraMin:    1,
+    extraMax:    26,
+    drawDays:    [2, 4, 0],       // Tue=2, Thu=4, Sun=0
+    drawLabel:   'Tuesday, Thursday & Sunday',
+    drawTime:    { h: 6, m: 0, tz: 'Europe/London' }, // Results available ~6am UK time
+    accentClass: 'accent-pb',
+    midpoint:    35,              // Low=1-34, High=35-69
+    data:        POWERBALL_DATA,
+    isNew:       true,            // UI badge: NEW
+    launchDate:  '2026-07-21',
+  }
+};
+
+
+/* === analysis.js === */
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ANALYSIS ENGINE
+   All functions are pure: they take draws + game config, return plain objects.
+   ───────────────────────────────────────────────────────────────────────────── */
+const Analysis = (() => {
+
+  /** Slice draws by range ('50', '100', or 'all') */
+  function getRangeSlice(draws, range) {
+    if (range === 'all') return draws;
+    const n = parseInt(range, 10);
+    return draws.slice(0, Math.min(n, draws.length));
+  }
+
+  /**
+   * Count occurrences of every main number across the given draws.
+   * Returns: Array<{ number, count, percentage }> sorted ascending by number.
+   */
+  function getFrequencies(draws, game) {
+    const counts = {};
+    for (let n = game.mainMin; n <= game.mainMax; n++) counts[n] = 0;
+    for (const draw of draws) {
+      for (const n of draw.numbers) counts[n]++;
+    }
+    return Object.entries(counts).map(([num, count]) => ({
+      number: parseInt(num, 10),
+      count,
+      percentage: draws.length > 0 ? ((count / draws.length) * 100).toFixed(1) : '0.0'
+    }));
+  }
+
+  /**
+   * For each number: how many draws ago did it last appear?
+   * Returns: Array<{ number, gap }> sorted ascending by number.
+   * gap = 0 means it appeared in the most recent draw.
+   * gap = draws.length means it never appeared.
+   */
+  function getGaps(draws, game) {
+    const lastSeen = {};
+    for (let n = game.mainMin; n <= game.mainMax; n++) lastSeen[n] = null;
+
+    for (let i = 0; i < draws.length; i++) {
+      for (const n of draws[i].numbers) {
+        if (lastSeen[n] === null) lastSeen[n] = i; // i=0 is most recent
+      }
+    }
+
+    return Object.entries(lastSeen).map(([num, gap]) => ({
+      number: parseInt(num, 10),
+      gap: gap === null ? draws.length : gap
+    }));
+  }
+
+  /**
+   * Find the most common co-occurring pairs.
+   * Returns: Array<{ pair: '5-22', count }> sorted desc by count, top N.
+   */
+  function getTopPairs(draws, topN = 15) {
+    const pairCounts = {};
+    for (const draw of draws) {
+      const nums = draw.numbers;
+      for (let i = 0; i < nums.length; i++) {
+        for (let j = i + 1; j < nums.length; j++) {
+          const a = Math.min(nums[i], nums[j]);
+          const b = Math.max(nums[i], nums[j]);
+          const key = `${a}-${b}`;
+          pairCounts[key] = (pairCounts[key] || 0) + 1;
+        }
+      }
+    }
+    return Object.entries(pairCounts)
+      .map(([pair, count]) => ({ pair, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, topN);
+  }
+
+  /** Odd vs even ball counts across all draws */
+  function getOddEvenDist(draws) {
+    let odd = 0, even = 0;
+    for (const draw of draws) {
+      for (const n of draw.numbers) {
+        n % 2 === 0 ? even++ : odd++;
+      }
+    }
+    return { odd, even };
+  }
+
+  /**
+   * High vs low ball counts.
+   * Low: mainMin .. midpoint-1   |   High: midpoint .. mainMax
+   */
+  function getHighLowDist(draws, midpoint) {
+    let high = 0, low = 0;
+    for (const draw of draws) {
+      for (const n of draw.numbers) {
+        n >= midpoint ? high++ : low++;
+      }
+    }
+    return { high, low };
+  }
+
+  /** Aggregated summary for the stat cards */
+  function getSummaryStats(draws, game) {
+    const freqs = getFrequencies(draws, game);
+    const gaps  = getGaps(draws, game);
+
+    const sorted    = [...freqs].sort((a, b) => b.count - a.count);
+    const hottest   = sorted[0];
+    const coldest   = sorted[sorted.length - 1];
+
+    const overdues  = [...gaps].sort((a, b) => b.gap - a.gap);
+    const mostOverdue = overdues[0];
+
+    return { totalDraws: draws.length, hottest, coldest, mostOverdue };
+  }
+
+  return { getRangeSlice, getFrequencies, getGaps, getTopPairs, getOddEvenDist, getHighLowDist, getSummaryStats };
+})();
+
+
+/* === ai-engine.js === */
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   LOCAL AI MACHINE LEARNING ENGINE — STRICT DUAL-LINE EDITION
+   Architecture:
+   1. 1st-Order Markov Chain Transition Matrix
+   2. 10,000 Iteration Local Monte Carlo Stochastic Simulator
+   3. Multi-Feature Neural-Heuristic Weighting Engine
+   4. Strict Maximum Likelihood Selection for Line 1 & Line 2
+   5. Combinatorial Bell-Curve Constraint Satisfaction Solver
+   ───────────────────────────────────────────────────────────────────────────── */
+const AIEngine = (() => {
+
+  /** String hash LCG PRNG for seed generation */
+  function createSeededRNG(seedStr) {
+    let hash = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash = (Math.imul(31, hash) + seedStr.charCodeAt(i)) | 0;
+    }
+    let s = hash >>> 0;
+    return function() {
+      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+      return s / 0x100000000;
+    };
+  }
+
+  /**
+   * 1. MARKOV CHAIN TRANSITION MATRIX
+   */
+  function computeMarkovScores(draws, game) {
+    const min = game.mainMin;
+    const max = game.mainMax;
+    const transitionCounts = {};
+    const totalTransitionsFrom = {};
+
+    for (let n = min; n <= max; n++) {
+      transitionCounts[n] = {};
+      totalTransitionsFrom[n] = 0;
+      for (let m = min; m <= max; m++) transitionCounts[n][m] = 0;
+    }
+
+    for (let i = draws.length - 2; i >= 0; i--) {
+      const prevDraw = draws[i + 1].numbers;
+      const currDraw = draws[i].numbers;
+
+      for (const p of prevDraw) {
+        totalTransitionsFrom[p]++;
+        for (const c of currDraw) {
+          transitionCounts[p][c]++;
+        }
+      }
+    }
+
+    const latestNumbers = draws[0]?.numbers || [];
+    const markovScores = {};
+    for (let n = min; n <= max; n++) markovScores[n] = 0;
+
+    if (latestNumbers.length > 0) {
+      for (const p of latestNumbers) {
+        const total = totalTransitionsFrom[p] || 1;
+        for (let n = min; n <= max; n++) {
+          const prob = transitionCounts[p][n] / total;
+          markovScores[n] += prob;
+        }
+      }
+      for (let n = min; n <= max; n++) {
+        markovScores[n] = markovScores[n] / latestNumbers.length;
+      }
+    }
+
+    return markovScores;
+  }
+
+  /**
+   * 2. MONTE CARLO SIMULATION ENGINE (10,000 SIMULATIONS)
+   */
+  function runMonteCarloSimulations(draws, game, iterations = 10000, rng = Math.random) {
+    const min = game.mainMin;
+    const max = game.mainMax;
+    const mainCount = game.mainCount;
+
+    const freqs = Analysis.getFrequencies(draws, game);
+    const gaps  = Analysis.getGaps(draws, game);
+    const maxF  = Math.max(...freqs.map(f => f.count)) || 1;
+    const maxG  = Math.max(...gaps.map(g => g.gap)) || 1;
+
+    const pdf = freqs.map(f => {
+      const gap = gaps.find(g => g.number === f.number)?.gap ?? 0;
+      const weight = Math.max(0.01, (0.4 * (f.count / maxF) + 0.6 * (gap / maxG)) ** 1.4);
+      return { number: f.number, weight };
+    });
+
+    const hitCounts = {};
+    for (let n = min; n <= max; n++) hitCounts[n] = 0;
+
+    for (let iter = 0; iter < iterations; iter++) {
+      let pool = [...pdf];
+      const drawn = [];
+
+      while (drawn.length < mainCount && pool.length > 0) {
+        const totalWeight = pool.reduce((sum, p) => sum + p.weight, 0);
+        let rand = rng() * totalWeight;
+        let chosen = pool[pool.length - 1];
+
+        for (const item of pool) {
+          rand -= item.weight;
+          if (rand <= 0) { chosen = item; break; }
+        }
+
+        drawn.push(chosen.number);
+        pool = pool.filter(p => p.number !== chosen.number);
+      }
+
+      for (const n of drawn) hitCounts[n]++;
+    }
+
+    const convergence = {};
+    for (let n = min; n <= max; n++) {
+      convergence[n] = hitCounts[n] / iterations;
+    }
+
+    return convergence;
+  }
+
+  /**
+   * 3. COMPOSITE AI NEURAL SCORING ENGINE
+   */
+  function computeAIScores(draws, game, rng = Math.random) {
+    const freqs      = Analysis.getFrequencies(draws, game);
+    const gaps       = Analysis.getGaps(draws, game);
+    const markov     = computeMarkovScores(draws, game);
+    const monteCarlo = runMonteCarloSimulations(draws, game, 10000, rng);
+    const pairs      = Analysis.getTopPairs(draws, 50);
+
+    const maxF = Math.max(...freqs.map(f => f.count)) || 1;
+    const maxG = Math.max(...gaps.map(g => g.gap)) || 1;
+    const maxM = Math.max(...Object.values(markov)) || 0.001;
+    const maxC = Math.max(...Object.values(monteCarlo)) || 0.001;
+
+    const pairBoost = {};
+    for (const p of pairs) {
+      const [a, b] = p.pair.split('-').map(Number);
+      pairBoost[a] = (pairBoost[a] || 0) + p.count;
+      pairBoost[b] = (pairBoost[b] || 0) + p.count;
+    }
+    const maxPair = Math.max(...Object.values(pairBoost), 1);
+
+    const scores = freqs.map(f => {
+      const num   = f.number;
+      const gap   = gaps.find(g => g.number === num)?.gap ?? 0;
+      const fNorm = f.count / maxF;
+      const gNorm = gap / maxG;
+      const mNorm = (markov[num] || 0) / maxM;
+      const cNorm = (monteCarlo[num] || 0) / maxC;
+      const pNorm = (pairBoost[num] || 0) / maxPair;
+
+      const compositeScore = (0.25 * mNorm + 0.25 * cNorm + 0.25 * gNorm + 0.15 * fNorm + 0.10 * pNorm);
+      const confidencePct  = (compositeScore * 100).toFixed(1);
+
+      return {
+        number: num,
+        score: compositeScore,
+        confidencePct: parseFloat(confidencePct),
+        metrics: { fNorm, gNorm, mNorm, cNorm, pNorm }
+      };
+    });
+
+    return scores.sort((a, b) => b.score - a.score);
+  }
+
+  /* ── Constraint Filters ──────────────────────────────────────────────── */
+
+  function hasExcessiveConsecutives(nums) {
+    const sorted = [...nums].sort((a, b) => a - b);
+    let streak = 1;
+    for (let i = 1; i < sorted.length; i++) {
+      if (sorted[i] === sorted[i - 1] + 1) {
+        streak++;
+        if (streak >= 3) return true;
+      } else {
+        streak = 1;
+      }
+    }
+    return false;
+  }
+
+  function isSumOutOfRange(nums, game) {
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const ranges = {
+      6:  { min: 90,  max: 250 },   // UK Lotto: 6 from 1-59
+      5:  { min: 60,  max: 200 },   // EuroMillions/SFL: 5 from pool
+    };
+    const r = ranges[game.mainCount] || { min: 50, max: 300 };
+    return sum < r.min || sum > r.max;
+  }
+
+  function isOddEvenImbalanced(nums) {
+    const oddCount = nums.filter(n => n % 2 !== 0).length;
+    const evenCount = nums.length - oddCount;
+    const maxSkew = nums.length <= 5 ? 2 : 2;
+    return Math.abs(oddCount - evenCount) > maxSkew + 1;
+  }
+
+  function isHighLowImbalanced(nums, game) {
+    const mid = game.midpoint;
+    const low  = nums.filter(n => n < mid).length;
+    const high = nums.length - low;
+    const maxSkew = nums.length <= 5 ? 2 : 2;
+    return Math.abs(low - high) > maxSkew + 1;
+  }
+
+  function isValidCandidateSet(nums, game) {
+    if (hasExcessiveConsecutives(nums)) return false;
+    if (isSumOutOfRange(nums, game)) return false;
+    if (isOddEvenImbalanced(nums)) return false;
+    if (isHighLowImbalanced(nums, game)) return false;
+    return true;
+  }
+
+  /**
+   * 4. DUAL-LINE MAXIMUM LIKELIHOOD GENERATOR
+   * Computes Line 1 (Top Probability) and Line 2 (High Affinity Complementary)
+   */
+  function getAIPrediction(draws, game, isWeeklyLocked = true) {
+    let rng = Math.random;
+    if (isWeeklyLocked) {
+      const latestDate = draws && draws.length ? draws[0].date : '2026-08-01';
+      const seedStr = `ai-lottosense-v4-dualline-${game.id}-${latestDate}`;
+      rng = createSeededRNG(seedStr);
+    }
+
+    const aiScores = computeAIScores(draws, game, rng);
+    const count = game.mainCount;
+
+    // --- LINE 1 ---
+    let candidates1 = aiScores.slice(0, count).map(s => s.number);
+    let nextIndex1 = count;
+    while (!isValidCandidateSet(candidates1, game) && nextIndex1 < aiScores.length) {
+      candidates1.pop();
+      candidates1.push(aiScores[nextIndex1].number);
+      nextIndex1++;
+    }
+    const line1Main = candidates1.sort((a, b) => a - b);
+
+    // --- LINE 2 ---
+    const remainingScores = aiScores.filter(s => !line1Main.includes(s.number));
+    let candidates2 = remainingScores.slice(0, count).map(s => s.number);
+    let nextIndex2 = count;
+    while (!isValidCandidateSet(candidates2, game) && nextIndex2 < remainingScores.length) {
+      candidates2.pop();
+      candidates2.push(remainingScores[nextIndex2].number);
+      nextIndex2++;
+    }
+    const line2Main = candidates2.sort((a, b) => a - b);
+
+    // --- EXTRA BALLS ---
+    const extraField = game.extraField;
+    const extraCount = game.extraCount || 1;
+    const extraFreq  = {};
+    for (let n = game.extraMin; n <= game.extraMax; n++) extraFreq[n] = 0;
+
+    for (const d of draws) {
+      const val = d[extraField];
+      if (val == null) continue;
+      if (Array.isArray(val)) {
+        for (const v of val) extraFreq[v] = (extraFreq[v] || 0) + 1;
+      } else {
+        extraFreq[val] = (extraFreq[val] || 0) + 1;
+      }
+    }
+
+    const sortedExtra = Object.entries(extraFreq)
+      .map(([num, freq]) => ({ number: parseInt(num, 10), freq }))
+      .sort((a, b) => b.freq - a.freq);
+
+    let line1Extra = sortedExtra.slice(0, extraCount).map(e => e.number);
+    if (extraCount === 1) line1Extra = line1Extra[0];
+    else line1Extra.sort((a, b) => a - b);
+
+    let line2Extra = sortedExtra.slice(extraCount, extraCount * 2).map(e => e.number);
+    if (!line2Extra.length) line2Extra = sortedExtra.slice(0, extraCount).map(e => e.number);
+    if (extraCount === 1) line2Extra = line2Extra[0];
+    else line2Extra.sort((a, b) => a - b);
+
+    return {
+      main: line1Main,
+      extra: line1Extra,
+      line2: {
+        main: line2Main,
+        extra: line2Extra
+      },
+      topAiScore: aiScores[0],
+      rankedScores: aiScores.slice(0, count)
+    };
+  }
+
+  function getModelSummary(draws, game) {
+    const aiScores = computeAIScores(draws, game);
+    const topRanked = aiScores[0];
+    return {
+      modelName: 'Strict Dual-Line Likelihood Ensemble',
+      simulations: '10,000 Offline Iterations',
+      apiDependency: '0% Cloud API (100% Offline Engine)',
+      topBall: topRanked.number,
+      topConfidence: topRanked.confidencePct,
+      scores: aiScores
+    };
+  }
+
+  return { computeAIScores, getAIPrediction, getModelSummary };
+})();
+
+
+/* === generator.js === */
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NUMBER GENERATOR — EXPERT EDITION
+   Five strategies: hot, cold, balanced, smart mix, and elite.
+   Supports deterministic seeding for stable weekly predictions.
+   ───────────────────────────────────────────────────────────────────────────── */
+const Generator = (() => {
+
+  /** Simple LCG PRNG from a string seed */
+  function createSeededRNG(seedStr) {
+    let hash = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash = (Math.imul(31, hash) + seedStr.charCodeAt(i)) | 0;
+    }
+    let s = hash >>> 0;
+    return function() {
+      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+      return s / 0x100000000;
+    };
+  }
+
+  /** Pick `count` unique items by weight (higher weight = more likely) */
+  function weightedSample(pool, count, rng = Math.random) {
+    const result = [];
+    let remaining = pool.map(p => ({ ...p }));
+
+    while (result.length < count && remaining.length > 0) {
+      const total = remaining.reduce((s, r) => s + r.weight, 0);
+      let rand = rng() * total;
+      let chosen = remaining[remaining.length - 1];
+      for (const item of remaining) {
+        rand -= item.weight;
+        if (rand <= 0) { chosen = item; break; }
+      }
+      result.push(chosen.number);
+      remaining = remaining.filter(r => r.number !== chosen.number);
+    }
+
+    return result.sort((a, b) => a - b);
+  }
+
+  /** Uniform random pick of `count` unique numbers from array */
+  function uniformSample(numbers, count, rng = Math.random) {
+    const shuffled = [...numbers].sort(() => rng() - 0.5);
+    return shuffled.slice(0, count).sort((a, b) => a - b);
+  }
+
+  /** Smart extra ball(s) — weighted by historical frequency */
+  function smartExtra(draws, game, rng = Math.random) {
+    const count = game.extraCount || 1;
+    const field = game.extraField;
+
+    const freq = {};
+    for (let n = game.extraMin; n <= game.extraMax; n++) freq[n] = 0;
+
+    for (const draw of draws) {
+      const val = draw[field];
+      if (val == null) continue;
+      if (Array.isArray(val)) {
+        for (const v of val) freq[v] = (freq[v] || 0) + 1;
+      } else {
+        freq[val] = (freq[val] || 0) + 1;
+      }
+    }
+
+    const maxF = Math.max(...Object.values(freq)) || 1;
+    const pool = Object.entries(freq).map(([num, c]) => ({
+      number: parseInt(num, 10),
+      weight: Math.max(0.1, (c / maxF)) + 0.3
+    }));
+
+    if (count === 1) {
+      return weightedSample(pool, 1, rng)[0];
+    }
+    return weightedSample(pool, count, rng);
+  }
+
+  /** Pure random extra ball(s) — fallback */
+  function randomExtra(game, rng = Math.random) {
+    const count = game.extraCount || 1;
+    if (count === 1) {
+      return Math.floor(rng() * (game.extraMax - game.extraMin + 1)) + game.extraMin;
+    }
+    const set = new Set();
+    while (set.size < count) {
+      set.add(Math.floor(rng() * (game.extraMax - game.extraMin + 1)) + game.extraMin);
+    }
+    return [...set].sort((a, b) => a - b);
+  }
+
+  /* ── Validation filters ───────────────────────────────────────────────── */
+
+  function hasExcessiveConsecutives(nums) {
+    const sorted = [...nums].sort((a, b) => a - b);
+    let streak = 1;
+    for (let i = 1; i < sorted.length; i++) {
+      if (sorted[i] === sorted[i - 1] + 1) {
+        streak++;
+        if (streak >= 3) return true;
+      } else {
+        streak = 1;
+      }
+    }
+    return false;
+  }
+
+  function isSumOutOfRange(nums, game) {
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const ranges = {
+      6:  { min: 90,  max: 250 },   // UK Lotto: 6 from 1-59
+      5:  { min: 60,  max: 200 },   // EuroMillions/SFL/PB: 5 from pool
+    };
+    const r = ranges[game.mainCount] || { min: 50, max: 300 };
+    return sum < r.min || sum > r.max;
+  }
+
+  function isOddEvenImbalanced(nums) {
+    const oddCount = nums.filter(n => n % 2 !== 0).length;
+    const evenCount = nums.length - oddCount;
+    const maxSkew = nums.length <= 5 ? 2 : 2;
+    return Math.abs(oddCount - evenCount) > maxSkew + 1;
+  }
+
+  function isHighLowImbalanced(nums, game) {
+    const mid = game.midpoint;
+    const low  = nums.filter(n => n < mid).length;
+    const high = nums.length - low;
+    const maxSkew = nums.length <= 5 ? 2 : 2;
+    return Math.abs(low - high) > maxSkew + 1;
+  }
+
+  function isValidPick(nums, game) {
+    if (hasExcessiveConsecutives(nums)) return false;
+    if (isSumOutOfRange(nums, game)) return false;
+    if (isOddEvenImbalanced(nums)) return false;
+    if (isHighLowImbalanced(nums, game)) return false;
+    return true;
+  }
+
+  function generateWithValidation(pickFn, draws, game, rng = Math.random, maxAttempts = 50) {
+    for (let i = 0; i < maxAttempts; i++) {
+      const result = pickFn(draws, game, rng);
+      if (isValidPick(result.main, game)) return result;
+    }
+    return pickFn(draws, game, rng);
+  }
+
+  /* ── Strategies ────────────────────────────────────────────────────────── */
+
+  function hot(draws, game, rng = Math.random) {
+    const freqs = Analysis.getFrequencies(draws, game);
+    const pool  = freqs.map(f => ({ number: f.number, weight: Math.max(1, f.count) ** 2 }));
+    return { main: weightedSample(pool, game.mainCount, rng), extra: smartExtra(draws, game, rng) };
+  }
+
+  function cold(draws, game, rng = Math.random) {
+    const freqs   = Analysis.getFrequencies(draws, game);
+    const maxFreq = Math.max(...freqs.map(f => f.count)) + 1;
+    const pool    = freqs.map(f => ({ number: f.number, weight: (maxFreq - f.count) ** 2 }));
+    return { main: weightedSample(pool, game.mainCount, rng), extra: smartExtra(draws, game, rng) };
+  }
+
+  function balanced(draws, game, rng = Math.random) {
+    const { mainMin, mainMax, mainCount } = game;
+    const all  = Array.from({ length: mainMax - mainMin + 1 }, (_, i) => i + mainMin);
+    const odds = all.filter(n => n % 2 !== 0);
+    const evens = all.filter(n => n % 2 === 0);
+
+    const oddCount  = Math.round(mainCount / 2 + (rng() < 0.5 ? 0.5 : -0.5) * (mainCount % 2));
+    const evenCount = mainCount - oddCount;
+
+    let picked = [
+      ...uniformSample(odds,  Math.min(oddCount,  odds.length), rng),
+      ...uniformSample(evens, Math.min(evenCount, evens.length), rng)
+    ];
+
+    const pickedSet = new Set(picked);
+    const remaining = all.filter(n => !pickedSet.has(n)).sort(() => rng() - 0.5);
+    while (picked.length < mainCount && remaining.length > 0) {
+      picked.push(remaining.pop());
+    }
+
+    return { main: picked.slice(0, mainCount).sort((a, b) => a - b), extra: smartExtra(draws, game, rng) };
+  }
+
+  function smart(draws, game, rng = Math.random) {
+    const freqs   = Analysis.getFrequencies(draws, game);
+    const gaps    = Analysis.getGaps(draws, game);
+    const maxFreq = Math.max(...freqs.map(f => f.count)) || 1;
+    const maxGap  = Math.max(...gaps.map(g => g.gap))   || 1;
+
+    const pool = freqs.map(f => {
+      const gap      = gaps.find(g => g.number === f.number)?.gap ?? 0;
+      const freqNorm = f.count / maxFreq;
+      const gapNorm  = gap     / maxGap;
+      const weight   = Math.max(0.001, (0.4 * freqNorm + 0.6 * gapNorm) ** 1.5);
+      return { number: f.number, weight };
+    });
+
+    return { main: weightedSample(pool, game.mainCount, rng), extra: smartExtra(draws, game, rng) };
+  }
+
+  function elite(draws, game, rng = Math.random) {
+    const freqs   = Analysis.getFrequencies(draws, game);
+    const gaps    = Analysis.getGaps(draws, game);
+    const pairs   = Analysis.getTopPairs(draws, 50);
+    const maxFreq = Math.max(...freqs.map(f => f.count)) || 1;
+    const maxGap  = Math.max(...gaps.map(g => g.gap))   || 1;
+
+    const pairBoost = {};
+    for (const p of pairs) {
+      const [a, b] = p.pair.split('-').map(Number);
+      pairBoost[a] = (pairBoost[a] || 0) + p.count;
+      pairBoost[b] = (pairBoost[b] || 0) + p.count;
+    }
+    const maxPair = Math.max(...Object.values(pairBoost), 1);
+
+    const pool = freqs.map(f => {
+      const gap       = gaps.find(g => g.number === f.number)?.gap ?? 0;
+      const freqNorm  = f.count / maxFreq;
+      const gapNorm   = gap / maxGap;
+      const pairNorm  = (pairBoost[f.number] || 0) / maxPair;
+
+      const raw = 0.25 * freqNorm + 0.30 * gapNorm + 0.15 * pairNorm + 0.30;
+      const weight = Math.max(0.01, raw ** 1.3);
+      return { number: f.number, weight };
+    });
+
+    const main = weightedSample(pool, game.mainCount, rng);
+    return { main, extra: smartExtra(draws, game, rng) };
+  }
+
+  /* ── Public API ────────────────────────────────────────────────────────── */
+
+  function generateLines(strategy, draws, game, count) {
+    const strategies = { hot, cold, balanced, smart, elite };
+    const fn = strategies[strategy] ?? smart;
+
+    return Array.from({ length: count }, () =>
+      generateWithValidation(fn, draws, game)
+    );
+  }
+
+  /**
+   * GET WEEKLY PREDICTION — Guaranteed Dual Line (Line 1 + Line 2)
+   */
+  function getWeeklyPrediction(draws, game) {
+    if (typeof AIEngine !== 'undefined' && AIEngine.getAIPrediction) {
+      const aiRes = AIEngine.getAIPrediction(draws, game, true);
+      if (aiRes && aiRes.line2 && aiRes.line2.main && aiRes.line2.main.length) {
+        return aiRes;
+      }
+    }
+
+    const latestDate = draws && draws.length ? draws[0].date : '2026-08-01';
+    const seedStr = `lottosense-weekly-${game.id}-${latestDate}`;
+    const rng = createSeededRNG(seedStr);
+    const line1 = generateWithValidation(elite, draws, game, rng);
+
+    // Compute line 2 fallback guaranteed
+    const freqs = Analysis.getFrequencies(draws, game);
+    const pool2 = freqs.filter(f => !line1.main.includes(f.number)).map(f => f.number);
+    const line2Main = pool2.slice(0, game.mainCount).sort((a, b) => a - b);
+    const e1 = Array.isArray(line1.extra) ? line1.extra[0] : line1.extra;
+    const line2Extra = game.extraCount === 2 ? [1, 2] : (((e1 % game.extraMax) || 1) + 1);
+
+    return {
+      main: line1.main,
+      extra: line1.extra,
+      line2: {
+        main: line2Main,
+        extra: line2Extra
+      }
+    };
+  }
+
+  return { generateLines, getWeeklyPrediction };
+})();
+
+
+/* === track-record.js === */
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PREDICTION TRACK RECORD & MATCHED LOG ENGINE
+   1. Automatically records AI weekly predictions vs actual draw results.
+   2. Backtests AI predictions across historical draw records.
+   3. Computes hit rates, match counts, and detailed ball-by-ball comparisons.
+   ───────────────────────────────────────────────────────────────────────────── */
+const TrackRecord = (() => {
+
+  const STORAGE_KEY = 'lottosense_prediction_records_v1';
+
+  /** Load saved records from localStorage */
+  function getSavedRecords() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      return data ? JSON.parse(data) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  /** Save records to localStorage */
+  function saveRecords(records) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    } catch (e) {
+      console.warn('[TrackRecord] Failed to save to localStorage:', e);
+    }
+  }
+
+  /**
+   * Evaluate matches between a prediction object and an actual draw object
+   */
+  function compareLines(predicted, draw, game) {
+    const pMain = predicted.main || [];
+    const dMain = draw.numbers || [];
+
+    const matchedMain = dMain.filter(n => pMain.includes(n));
+
+    // Extra ball match evaluation
+    const extraField = game.extraField;
+    const pExtra = Array.isArray(predicted.extra) ? predicted.extra : [predicted.extra];
+    const dExtraVal = draw[extraField];
+    const dExtra = Array.isArray(dExtraVal) ? dExtraVal : (dExtraVal != null ? [dExtraVal] : []);
+
+    const matchedExtra = dExtra.filter(x => pExtra.includes(x));
+
+    const totalMatches = matchedMain.length + matchedExtra.length;
+
+    let tierLabel = 'No Match';
+    if (matchedMain.length === game.mainCount && matchedExtra.length === (game.extraCount || 1)) {
+      tierLabel = '🏆 Jackpot Match!';
+    } else if (matchedMain.length >= 4) {
+      tierLabel = `🌟 High Match (${matchedMain.length} Main)`;
+    } else if (matchedMain.length >= 2 || (matchedMain.length >= 1 && matchedExtra.length >= 1)) {
+      tierLabel = `🎯 Matched (${matchedMain.length} Main${matchedExtra.length ? ' + Extra' : ''})`;
+    } else if (totalMatches > 0) {
+      tierLabel = `MATCH (${totalMatches})`;
+    }
+
+    return {
+      matchedMain,
+      matchedExtra,
+      mainMatchCount: matchedMain.length,
+      extraMatchCount: matchedExtra.length,
+      totalMatches,
+      tierLabel
+    };
+  }
+
+  /**
+   * Generate complete track record of matched predictions for a game
+   * Uses saved records + historical backtest calculations
+   */
+  function getGameTrackRecord(gameId, draws, game) {
+    if (!draws || draws.length < 2) return [];
+
+    const saved = getSavedRecords()[gameId] || {};
+    const records = [];
+
+    // Evaluate each draw (except the newest upcoming one if not drawn yet)
+    // We compare prediction generated from historical data PRIOR to draw i with actual draw i
+    for (let i = 0; i < draws.length - 1; i++) {
+      const targetDraw = draws[i];
+      const date = targetDraw.date;
+
+      // Slice historical draws up to draw i+1 (prior draws)
+      const historicalDraws = draws.slice(i + 1);
+
+      let prediction = saved[date];
+      if (!prediction) {
+        // Generate historical AI prediction for this draw date using AIEngine
+        if (typeof AIEngine !== 'undefined' && AIEngine.getAIPrediction) {
+          prediction = AIEngine.getAIPrediction(historicalDraws, game, true);
+        } else if (typeof Generator !== 'undefined') {
+          prediction = Generator.generateLines('elite', historicalDraws, game, 1)[0];
+        }
+      }
+
+      if (prediction && targetDraw) {
+        const matchResult = compareLines(prediction, targetDraw, game);
+        records.push({
+          date,
+          prediction,
+          draw: targetDraw,
+          matchResult
+        });
+      }
+    }
+
+    return records;
+  }
+
+  /**
+   * Aggregate statistics across all tracked prediction records
+   */
+  function getSummaryMetrics(records) {
+    const totalDraws = records.length;
+    if (totalDraws === 0) {
+      return { totalDraws: 0, totalMatches: 0, hitRatePct: '0.0', bestMatch: 'None', matchDistribution: {} };
+    }
+
+    let totalMatches = 0;
+    let drawsWithMatches = 0;
+    let bestMatchCount = 0;
+    let bestMatchLabel = 'None';
+    const matchDistribution = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+
+    for (const rec of records) {
+      const m = rec.matchResult;
+      totalMatches += m.totalMatches;
+      if (m.totalMatches > 0) drawsWithMatches++;
+
+      matchDistribution[m.mainMatchCount] = (matchDistribution[m.mainMatchCount] || 0) + 1;
+
+      if (m.totalMatches > bestMatchCount) {
+        bestMatchCount = m.totalMatches;
+        bestMatchLabel = `${m.mainMatchCount} Main${m.extraMatchCount ? ' + Extra' : ''}`;
+      }
+    }
+
+    const hitRatePct = ((drawsWithMatches / totalDraws) * 100).toFixed(1);
+    const avgMatchesPerDraw = (totalMatches / totalDraws).toFixed(2);
+
+    return {
+      totalDraws,
+      totalMatches,
+      drawsWithMatches,
+      hitRatePct,
+      avgMatchesPerDraw,
+      bestMatchLabel,
+      matchDistribution
+    };
+  }
+
+  return { getGameTrackRecord, getSummaryMetrics, compareLines };
+})();
+
+
+/* === charts.js === */
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CHART MANAGER — Apple Titanium & Traffic Light Edition
+   Wraps Chart.js — Traffic Light Red (Hot/Overdue), Amber (Warning/Avg), Green (Success), Apple Blue (Normal)
+   ───────────────────────────────────────────────────────────────────────────── */
+const Charts = (() => {
+  const instances = {};
+
+  function destroy(id) {
+    if (instances[id]) { instances[id].destroy(); delete instances[id]; }
+  }
+  function destroyAll() {
+    Object.keys(instances).forEach(destroy);
+  }
+
+  const tooltipDefaults = {
+    backgroundColor: 'rgba(22, 22, 23, 0.95)',
+    titleColor: '#f5f5f7',
+    bodyColor: '#a1a1a6',
+    borderColor: 'rgba(41, 151, 255, 0.4)',
+    borderWidth: 1,
+    padding: 10,
+    cornerRadius: 10,
+  };
+
+  const gridColor = 'rgba(255, 255, 255, 0.06)';
+  const tickColor = '#86868b';
+  const fontFamily = '-apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
+
+  /* ── Frequency Bar Chart ─────────────────────────────────────────────── */
+  function renderFrequencyChart(frequencies) {
+    if (typeof Chart === 'undefined') return;
+    destroy('freq');
+    const canvas = document.getElementById('frequencyChart');
+    if (!canvas) return;
+
+    const avg = frequencies.reduce((s, f) => s + f.count, 0) / (frequencies.length || 1);
+    const bgColors = frequencies.map(f => {
+      if (f.count >= avg * 1.25) return 'rgba(255, 159, 10, 0.85)';   // Hot: Amber Gold
+      if (f.count <= avg * 0.75) return 'rgba(255, 59, 48, 0.85)';   // Cold: Traffic Light Red
+      return 'rgba(41, 151, 255, 0.75)';                              // Normal: Apple Sapphire Blue
+    });
+
+    instances['freq'] = new Chart(canvas.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: frequencies.map(f => f.number),
+        datasets: [{
+          label: 'Times Drawn',
+          data: frequencies.map(f => f.count),
+          backgroundColor: bgColors,
+          borderColor: bgColors.map(c => c.replace(/[\d.]+\)$/, '1)')),
+          borderWidth: 1,
+          borderRadius: 4,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 600, easing: 'easeOutQuart' },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...tooltipDefaults,
+            callbacks: {
+              title: items => `Ball Number: ${items[0].label}`,
+              label: item => ` Drawn ${item.raw}× — ${frequencies[item.dataIndex].percentage}% of draws`
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: tickColor, font: { family: fontFamily, size: 10 }, maxRotation: 0 },
+            grid: { color: gridColor },
+            title: { display: true, text: 'Ball Number', color: '#86868b', font: { family: fontFamily } }
+          },
+          y: {
+            ticks: { color: tickColor, font: { family: fontFamily, size: 11 } },
+            grid: { color: gridColor },
+            title: { display: true, text: 'Frequency', color: '#86868b', font: { family: fontFamily } }
+          }
+        }
+      }
+    });
+  }
+
+  /* ── Odd vs Even Donut Chart ─────────────────────────────────────────── */
+  function renderOddEvenChart(oddEven) {
+    if (typeof Chart === 'undefined') return;
+    destroy('oddEven');
+    const canvas = document.getElementById('oddEvenChart');
+    if (!canvas) return;
+
+    instances['oddEven'] = new Chart(canvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Odd Numbers', 'Even Numbers'],
+        datasets: [{
+          data: [oddEven.oddCount, oddEven.evenCount],
+          backgroundColor: ['rgba(41, 151, 255, 0.85)', 'rgba(48, 209, 88, 0.85)'],
+          borderColor: ['#2997ff', '#30d158'],
+          borderWidth: 2,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#f5f5f7', font: { family: fontFamily, size: 12 }, padding: 16 }
+          },
+          tooltip: {
+            ...tooltipDefaults,
+            callbacks: {
+              label: item => ` ${item.label}: ${item.raw} balls (${item.dataIndex === 0 ? oddEven.oddPct : oddEven.evenPct}%)`
+            }
+          }
+        },
+        cutout: '65%'
+      }
+    });
+  }
+
+  /* ── High vs Low Donut Chart ─────────────────────────────────────────── */
+  function renderHighLowChart(highLow) {
+    if (typeof Chart === 'undefined') return;
+    destroy('highLow');
+    const canvas = document.getElementById('highLowChart');
+    if (!canvas) return;
+
+    instances['highLow'] = new Chart(canvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: [`Low (1–${highLow.midpoint - 1})`, `High (${highLow.midpoint}+)`],
+        datasets: [{
+          data: [highLow.lowCount, highLow.highCount],
+          backgroundColor: ['rgba(255, 159, 10, 0.85)', 'rgba(41, 151, 255, 0.85)'],
+          borderColor: ['#ff9f0a', '#2997ff'],
+          borderWidth: 2,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#f5f5f7', font: { family: fontFamily, size: 12 }, padding: 16 }
+          },
+          tooltip: {
+            ...tooltipDefaults,
+            callbacks: {
+              label: item => ` ${item.label}: ${item.raw} balls (${item.dataIndex === 0 ? highLow.lowPct : highLow.highPct}%)`
+            }
+          }
+        },
+        cutout: '65%'
+      }
+    });
+  }
+
+  return { renderFrequencyChart, renderOddEvenChart, renderHighLowChart, destroyAll };
+})();
+
+
+/* === app.js === */
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   APP.JS — Main application controller
+   Manages state, rendering, events, countdown timer, and all UI interactions.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ══ STATE ══════════════════════════════════════════════════════════════════ */
+const State = {
+  game:      'lotto',      // 'lotto' | 'setforlife'
+  section:   'stats',     // 'stats' | 'generator' | 'history' | 'checker'
+  range:     '100',       // '50' | '100' | 'all'
+  strategy:  'elite',     // 'hot' | 'cold' | 'balanced' | 'smart' | 'elite'
+  lines:     5,           // number of generated lines
+  histPage:  1,
+  histSearch: '',
+  histPageSize: 20,
+};
+
+/* ══ HELPERS ════════════════════════════════════════════════════════════════ */
+
+function currentGame()  { return GAMES[State.game]; }
+function currentDraws() { return Analysis.getRangeSlice(currentGame().data, State.range); }
+
+/** Return CSS class for a ball number */
+function ballClass(num, type = 'main', game = null) {
+  if (type === 'bonus') return 'ball bonus-ball ball-bonus';
+  if (type === 'life')  return 'ball bonus-ball ball-life';
+  if (type === 'star')  return 'ball bonus-ball ball-star';
+  if (num <= 10) return 'ball ball-r1';
+  if (num <= 20) return 'ball ball-r2';
+  if (num <= 30) return 'ball ball-r3';
+  if (num <= 40) return 'ball ball-r4';
+  if (num <= 50) return 'ball ball-r5';
+  return 'ball ball-r6';
+}
+
+function getExtraType(game) {
+  if (game.extraField === 'stars') return 'star';
+  if (game.extraField === 'bonus') return 'bonus';
+  return 'life';
+}
+
+function renderExtraBalls(val, type = 'bonus', size = '') {
+  if (Array.isArray(val)) {
+    return val.map(n => makeBall(n, type, size)).join('');
+  }
+  return makeBall(val, type, size);
+}
+
+function makeBall(num, type = 'main', size = '') {
+  const cls = ballClass(num, type);
+  return `<span class="${cls} ${size}" title="Ball ${num}">${num}</span>`;
+}
+
+function formatDate(iso) {
+  const d = new Date(iso + 'T12:00:00Z');
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function drawRow(draw, game) {
+  const balls = draw.numbers.map(n => makeBall(n, 'main', 'ball-sm')).join('');
+  const type  = getExtraType(game);
+  const extra = renderExtraBalls(draw[game.extraField], type, 'ball-sm');
+  return `
+    <tr>
+      <td class="date-cell">${formatDate(draw.date)}</td>
+      <td><div class="balls-cell">${balls}</div></td>
+      <td><div class="balls-cell">${extra}</div></td>
+    </tr>`;
+}
+
+/* ══ COUNTDOWN TIMER ════════════════════════════════════════════════════════ */
+
+let countdownInterval = null;
+
+function getNextDrawDate(game) {
+  const now = new Date();
+  // Work in UTC+1 (BST) for UK draw time — rough approximation
+  const ukNow = new Date(now.getTime() + (now.getTimezoneOffset() + 60) * 60000);
+  const days  = game.drawDays; // e.g. [3, 6] for Wed/Sat
+  const { h, m } = game.drawTime;
+
+  for (let offset = 0; offset <= 7; offset++) {
+    const candidate = new Date(ukNow);
+    candidate.setDate(ukNow.getDate() + offset);
+    candidate.setHours(h, m, 0, 0);
+    if (days.includes(candidate.getDay())) {
+      if (candidate.getTime() > ukNow.getTime()) {
+        return candidate;
+      }
+    }
+  }
+  return null;
+}
+
+function updateCountdown() {
+  const game    = currentGame();
+  const nextDraw = getNextDrawDate(game);
+  if (!nextDraw) return;
+
+  const infoEl  = document.getElementById('nextDrawInfo');
+  const now     = new Date();
+  const ukNow   = new Date(now.getTime() + (now.getTimezoneOffset() + 60) * 60000);
+  const diff    = nextDraw - ukNow;
+
+  if (diff <= 0) {
+    if (infoEl) infoEl.textContent = 'Draw is happening now!';
+    return;
+  }
+
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000)  / 60000);
+  const secs  = Math.floor((diff % 60000)    / 1000);
+
+  const pad = n => String(n).padStart(2, '0');
+
+  if (document.getElementById('cdDays')) {
+    document.getElementById('cdDays').textContent = pad(days);
+    document.getElementById('cdHours').textContent = pad(hours);
+    document.getElementById('cdMins').textContent  = pad(mins);
+    document.getElementById('cdSecs').textContent  = pad(secs);
+  }
+
+  const dayName = nextDraw.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+  const timeStr = `${pad(game.drawTime.h)}:${pad(game.drawTime.m)}`;
+  if (infoEl) infoEl.textContent = `${dayName} at ${timeStr} UK Time`;
+}
+
+function startCountdown() {
+  clearInterval(countdownInterval);
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+/* ══ HERO BALLS ═════════════════════════════════════════════════════════════ */
+
+function renderHeroBalls() {
+  const game  = currentGame();
+  const draws = game.data;
+  if (!draws || !draws.length) return;
+
+  const type = getExtraType(game);
+  const isLotto = game.id === 'lotto';
+
+  // 1. Render Line 1 & Line 2 Weekly Predictions
+  const predicted = Generator.getWeeklyPrediction(draws, game);
+
+  const elPred1 = document.getElementById('heroBalls');
+  if (elPred1 && predicted && predicted.main) {
+    const extraPart = isLotto ? '' : `<span class="line-separator"></span>${renderExtraBalls(predicted.extra, type, 'ball-lg')}`;
+    elPred1.innerHTML = predicted.main.map(n => makeBall(n, 'main', 'ball-lg')).join('') + extraPart;
+  }
+
+  // Ensure Line 2 main and extra are populated unconditionally
+  let l2Main = (predicted && predicted.line2 && predicted.line2.main && predicted.line2.main.length)
+    ? predicted.line2.main
+    : null;
+  let l2Extra = (predicted && predicted.line2) ? predicted.line2.extra : null;
+
+  if (!l2Main) {
+    const freqs = Analysis.getFrequencies(draws, game);
+    const sorted = [...freqs].sort((a, b) => b.count - a.count);
+    const l1Main = (predicted && predicted.main) ? predicted.main : [];
+    l2Main = sorted.filter(f => !l1Main.includes(f.number)).slice(0, game.mainCount).map(f => f.number).sort((a, b) => a - b);
+    if (game.extraCount === 2) l2Extra = [1, 2];
+    else l2Extra = (game.extraMin || 1);
+  }
+
+  const elPred2 = document.getElementById('heroBallsLine2');
+  if (elPred2) {
+    const extraPart = isLotto ? '' : `<span class="line-separator"></span>${renderExtraBalls(l2Extra, type, 'ball-lg')}`;
+    elPred2.innerHTML = l2Main.map(n => makeBall(n, 'main', 'ball-lg')).join('') + extraPart;
+  }
+
+  // 2. Render Latest Official Winning Result
+  const latestDraw = draws[0];
+  const elLatest = document.getElementById('latestBalls');
+  const elDate   = document.getElementById('latestDrawDateLabel');
+
+  if (latestDraw && elLatest) {
+    const extraVal = latestDraw[game.extraField];
+    elLatest.innerHTML = latestDraw.numbers.map(n => makeBall(n, 'main', 'ball-lg')).join('') +
+      `<span class="line-separator"></span>` +
+      renderExtraBalls(extraVal, type, 'ball-lg');
+  }
+
+  if (latestDraw && elDate) {
+    const d = new Date(latestDraw.date);
+    const dateStr = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    elDate.textContent = `Draw on ${dateStr}`;
+  }
+
+  // 3. Compute & display match notice comparison vs prediction
+  if (latestDraw && predicted && predicted.main) {
+    const mainMatches = latestDraw.numbers.filter(n => predicted.main.includes(n)).length;
+    let extraMatches = 0;
+    const lExtra = Array.isArray(latestDraw[game.extraField]) ? latestDraw[game.extraField] : [latestDraw[game.extraField]];
+    const pExtra = Array.isArray(predicted.extra) ? predicted.extra : [predicted.extra];
+    extraMatches = lExtra.filter(x => pExtra.includes(x)).length;
+
+    const matchNotice = document.getElementById('latestMatchNotice');
+    if (matchNotice) {
+      if (mainMatches > 0 || extraMatches > 0) {
+        matchNotice.textContent = `🎯 Match vs Prediction: ${mainMatches} Main${extraMatches > 0 ? ` + ${extraMatches} Extra` : ''}`;
+        matchNotice.style.display = 'inline-block';
+      } else {
+        matchNotice.style.display = 'none';
+      }
+    }
+  }
+}
+
+/* ══ STATS SECTION ══════════════════════════════════════════════════════════ */
+
+function renderStats() {
+  const game  = currentGame();
+  const draws = currentDraws();
+
+  // Summary cards
+  const stats = Analysis.getSummaryStats(draws, game);
+  document.getElementById('statTotalDraws').textContent = stats.totalDraws;
+  document.getElementById('statHottestNum').textContent = stats.hottest?.number ?? '—';
+  document.getElementById('statColdestNum').textContent = stats.coldest?.number ?? '—';
+  document.getElementById('statMostOverdue').textContent = `#${stats.mostOverdue?.number ?? '—'}`;
+
+  const aiStat = document.getElementById('statAiStatus');
+  if (aiStat && typeof AIEngine !== 'undefined') {
+    const summary = AIEngine.getModelSummary(draws, game);
+    aiStat.textContent = `#${summary.topBall} (${summary.topConfidence}%)`;
+    aiStat.title = `${summary.modelName} · Top Ball Probability`;
+  }
+
+  // Frequency chart
+  const freqs = Analysis.getFrequencies(draws, game);
+  Charts.renderFrequencyChart(freqs);
+
+  // Hot / Cold lists
+  const sorted = [...freqs].sort((a, b) => b.count - a.count);
+  const maxCount = sorted[0]?.count || 1;
+  renderNumberList('hotNumbers', sorted.slice(0, 10), maxCount, 'hot');
+  renderNumberList('coldNumbers', [...sorted].reverse().slice(0, 10), maxCount, 'cold');
+
+  // Gap grid
+  const gaps = Analysis.getGaps(draws, game);
+  renderGapGrid(gaps, draws.length);
+
+  // Odd/Even + High/Low
+  const oddEven  = Analysis.getOddEvenDist(draws);
+  const highLow  = Analysis.getHighLowDist(draws, game.midpoint);
+  renderSplitFigures(oddEven, highLow, game);
+  Charts.renderOddEvenChart(oddEven);
+  Charts.renderHighLowChart(highLow);
+
+  // Pairs
+  const pairs = Analysis.getTopPairs(draws, 20);
+  renderPairs(pairs);
+}
+
+function renderSplitFigures(oddEven, highLow, game) {
+  // Odd / Even
+  const oddTotal = oddEven.odd + oddEven.even || 1;
+  const oddPct   = ((oddEven.odd / oddTotal) * 100).toFixed(1);
+  const evenPct  = ((oddEven.even / oddTotal) * 100).toFixed(1);
+
+  const elOddCount = document.getElementById('valOddCount');
+  const elOddPct   = document.getElementById('valOddPct');
+  const elEvenCount= document.getElementById('valEvenCount');
+  const elEvenPct  = document.getElementById('valEvenPct');
+  const elOddBadge = document.getElementById('oddEvenSummaryBadge');
+
+  if (elOddCount)  elOddCount.textContent  = `${oddEven.odd} Balls`;
+  if (elOddPct)    elOddPct.textContent    = `${oddPct}%`;
+  if (elEvenCount) elEvenCount.textContent = `${oddEven.even} Balls`;
+  if (elEvenPct)   elEvenPct.textContent   = `${evenPct}%`;
+  if (elOddBadge)  elOddBadge.textContent  = `Ratio ${oddPct}% / ${evenPct}%`;
+
+  // High / Low
+  const hlTotal   = highLow.high + highLow.low || 1;
+  const lowPct    = ((highLow.low / hlTotal) * 100).toFixed(1);
+  const highPct   = ((highLow.high / hlTotal) * 100).toFixed(1);
+  const mid       = game.midpoint;
+
+  const elLowCount  = document.getElementById('valLowCount');
+  const elLowPct    = document.getElementById('valLowPct');
+  const elHighCount = document.getElementById('valHighCount');
+  const elHighPct   = document.getElementById('valHighPct');
+  const elHLBadge   = document.getElementById('highLowSummaryBadge');
+  const elLowLabel  = document.getElementById('labelLowRange');
+  const elHighLabel = document.getElementById('labelHighRange');
+
+  if (elLowCount)  elLowCount.textContent  = `${highLow.low} Balls`;
+  if (elLowPct)    elLowPct.textContent    = `${lowPct}%`;
+  if (elHighCount) elHighCount.textContent = `${highLow.high} Balls`;
+  if (elHighPct)   elHighPct.textContent   = `${highPct}%`;
+  if (elHLBadge)   elHLBadge.textContent   = `Midpoint: ${mid}`;
+  if (elLowLabel)  elLowLabel.textContent  = `Low (${game.mainMin}–${mid - 1})`;
+  if (elHighLabel) elHighLabel.textContent = `High (${mid}–${game.mainMax})`;
+}
+
+function renderNumberList(elId, nums, maxCount, type) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = nums.map((f, i) => `
+    <div class="num-row">
+      <span class="num-label">${i + 1}.</span>
+      ${makeBall(f.number, 'main', 'ball-sm')}
+      <div class="freq-bar-wrap">
+        <div class="freq-bar ${type}-bar" style="width:${(f.count / maxCount * 100).toFixed(1)}%"></div>
+      </div>
+      <span class="freq-count">${f.count}×</span>
+    </div>`).join('');
+}
+
+function renderGapGrid(gaps, totalDraws) {
+  const el = document.getElementById('gapGrid');
+  if (!el) return;
+  const sorted = [...gaps].sort((a, b) => b.gap - a.gap);
+  const maxGap = sorted[0]?.gap || 1;
+
+  el.innerHTML = sorted.map(g => {
+    const pct = g.gap / maxGap;
+    const cls = pct > 0.65 ? 'gap-hot' : pct < 0.25 ? 'gap-cold' : 'gap-mid';
+    const label = g.gap === 0 ? 'Last draw' : g.gap === totalDraws ? 'Never' : `${g.gap} ago`;
+    return `<div class="gap-cell ${cls}">
+      <span class="gap-num">${g.number}</span>
+      <span class="gap-val">${label}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderPairs(pairs) {
+  const el = document.getElementById('pairsList');
+  if (!el) return;
+  const [n1, n2] = pairs[0] ? pairs[0].pair.split('-') : ['0', '0'];
+  const maxCount = pairs[0]?.count || 1;
+  el.innerHTML = pairs.map(p => {
+    const [a, b] = p.pair.split('-').map(Number);
+    return `<div class="pair-badge">
+      ${makeBall(a, 'main', 'ball-sm')} ${makeBall(b, 'main', 'ball-sm')}
+      <span class="pair-count">${p.count}×</span>
+    </div>`;
+  }).join('');
+}
+
+/* ══ GENERATOR SECTION ══════════════════════════════════════════════════════ */
+
+function renderGeneratedLines() {
+  const game  = currentGame();
+  const draws = currentDraws();
+  const lines = Generator.generateLines(State.strategy, draws, game, State.lines);
+  const el    = document.getElementById('generatedLines');
+  if (!el) return;
+
+  const type = getExtraType(game);
+  const isLotto = game.id === 'lotto';
+
+  el.innerHTML = lines.map((line, i) => {
+    const balls = line.main.map(n => makeBall(n, 'main', 'ball-lg')).join('');
+    const extraPart = isLotto ? '' : `<div class="line-separator"></div><div class="line-balls">${renderExtraBalls(line.extra, type, 'ball-lg')}</div>`;
+    return `<div class="generated-line" style="animation-delay:${i * 60}ms">
+      <span class="line-number">Line ${i + 1}</span>
+      <div class="line-balls">${balls}</div>
+      ${extraPart}
+    </div>`;
+  }).join('');
+}
+
+/* ══ HISTORY SECTION ════════════════════════════════════════════════════════ */
+
+function renderHistory() {
+  const game  = currentGame();
+  const query = State.histSearch.toLowerCase();
+  const all   = game.data.filter(d => d.date.includes(query) ||
+    d.numbers.some(n => String(n).includes(query)));
+
+  const total   = all.length;
+  const perPage = State.histPageSize;
+  const pages   = Math.ceil(total / perPage);
+  const page    = Math.max(1, Math.min(State.histPage, pages));
+  const slice   = all.slice((page - 1) * perPage, page * perPage);
+
+  // Update column header
+  const extraHeader = document.getElementById('extraBallHeader');
+  if (extraHeader) extraHeader.textContent = game.extraName;
+
+  const countEl = document.getElementById('historyCount');
+  if (countEl) countEl.textContent = `${total} draws`;
+
+  const tbody = document.getElementById('historyBody');
+  if (tbody) tbody.innerHTML = slice.map(d => drawRow(d, game)).join('');
+
+  // Pagination
+  const pagEl = document.getElementById('pagination');
+  if (pagEl) {
+    let html = `<button class="page-btn" ${page <= 1 ? 'disabled' : ''} data-page="${page - 1}">‹ Prev</button>`;
+    for (let p = 1; p <= pages; p++) {
+      if (p === 1 || p === pages || Math.abs(p - page) <= 2) {
+        html += `<button class="page-btn ${p === page ? 'active' : ''}" data-page="${p}">${p}</button>`;
+      } else if (Math.abs(p - page) === 3) {
+        html += `<span style="color:var(--text-muted);padding:0 0.3rem">…</span>`;
+      }
+    }
+    html += `<button class="page-btn" ${page >= pages ? 'disabled' : ''} data-page="${page + 1}">Next ›</button>`;
+    pagEl.innerHTML = html;
+
+    pagEl.querySelectorAll('.page-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        State.histPage = parseInt(btn.dataset.page);
+        renderHistory();
+      });
+    });
+  }
+}
+
+/* ══ CHECKER SECTION ════════════════════════════════════════════════════════ */
+
+function buildCheckerInputs() {
+  const game = currentGame();
+  const ballInputsEl = document.getElementById('ballInputs');
+  const checkerLabel = document.getElementById('checkerLabel');
+  const checkerExtra = document.getElementById('checkerExtra');
+  const bonusInput   = document.getElementById('bonusInput');
+
+  if (!ballInputsEl) return;
+
+  if (checkerLabel) {
+    checkerLabel.textContent = `Enter ${game.mainCount} numbers (${game.mainMin}–${game.mainMax}):`;
+  }
+
+  // Update extra ball label
+  const extraBallNameEl = document.getElementById('extraBallName');
+  if (extraBallNameEl) extraBallNameEl.textContent = game.extraName;
+
+  ballInputsEl.innerHTML = Array.from({ length: game.mainCount }, (_, i) =>
+    `<input type="number" class="ball-input" id="ballIn_${i}"
+       min="${game.mainMin}" max="${game.mainMax}"
+       placeholder="${i + 1}" aria-label="Ball ${i + 1}">`
+  ).join('');
+
+  ballInputsEl.querySelectorAll('.ball-input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      inp.classList.toggle('filled', inp.value !== '');
+    });
+  });
+
+  if (bonusInput) {
+    bonusInput.placeholder = game.extraName;
+    bonusInput.min = game.extraMin;
+    bonusInput.max = game.extraMax;
+  }
+
+  // Show/hide bonus input
+  const includeCheck = document.getElementById('includeBonusCheck');
+  if (includeCheck && bonusInput) {
+    includeCheck.addEventListener('change', () => {
+      bonusInput.style.display = includeCheck.checked ? 'inline-block' : 'none';
+    });
+  }
+
+  // Hide results
+  const results = document.getElementById('checkerResults');
+  if (results) results.style.display = 'none';
+}
+
+function runChecker() {
+  const game = currentGame();
+  const inputs = Array.from(document.querySelectorAll('.ball-input'))
+    .map(i => parseInt(i.value));
+
+  if (inputs.some(isNaN) || inputs.length !== game.mainCount) {
+    alert(`Please enter all ${game.mainCount} numbers.`);
+    return;
+  }
+
+  const outOfRange = inputs.find(n => n < game.mainMin || n > game.mainMax);
+  if (outOfRange != null) {
+    alert(`All numbers must be between ${game.mainMin} and ${game.mainMax}.`);
+    return;
+  }
+
+  const unique = new Set(inputs);
+  if (unique.size !== inputs.length) {
+    alert('Numbers must all be different.');
+    return;
+  }
+
+  const includeBonus = document.getElementById('includeBonusCheck')?.checked;
+  const bonusVal     = includeBonus ? parseInt(document.getElementById('bonusInput')?.value) : null;
+
+  const results = game.data.map(draw => {
+    const matched = inputs.filter(n => draw.numbers.includes(n));
+    const extraField = game.extraField;
+    const drawExtra  = draw[extraField];
+    const bonusMatch = includeBonus && bonusVal != null && (
+      Array.isArray(drawExtra) ? drawExtra.includes(bonusVal) : drawExtra === bonusVal
+    );
+    return { draw, matched: matched.length, bonusMatch, date: draw.date };
+  }).filter(r => r.matched > 0).sort((a, b) => {
+    if (b.matched !== a.matched) return b.matched - a.matched;
+    return b.date.localeCompare(a.date);
+  });
+
+  const resultsEl = document.getElementById('checkerResults');
+  const summaryEl = document.getElementById('checkerSummary');
+  const bestEl    = document.getElementById('checkerBestMatch');
+  const listEl    = document.getElementById('checkerMatchList');
+
+  if (!resultsEl) return;
+
+  resultsEl.style.display = 'block';
+
+  if (summaryEl) {
+    summaryEl.innerHTML = `Found <strong>${results.length}</strong> draws from ${game.data.length} where at least 1 of your numbers appeared.`;
+  }
+
+  if (bestEl) {
+    const best = results[0];
+    if (best) {
+      const balls = inputs.map(n => {
+        const hit = best.draw.numbers.includes(n);
+        return `<span class="${ballClass(n)} ball-sm" style="${hit ? '' : 'opacity:0.35'}">${n}</span>`;
+      }).join('');
+      bestEl.innerHTML = `
+        <div style="font-size:0.8rem;font-weight:700;color:var(--sfl);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem">🏆 Best Match</div>
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
+          <span style="font-size:.85rem;color:var(--text-muted)">${formatDate(best.date)}</span>
+          <div style="display:flex;gap:.4rem">${balls}</div>
+          <span style="font-size:1rem;font-weight:700;color:var(--text-primary)">${best.matched} / ${game.mainCount} matched</span>
+        </div>`;
+    } else {
+      bestEl.innerHTML = '<p style="color:var(--text-muted)">No matches found in historical data.</p>';
+    }
+  }
+
+  if (listEl) {
+    const top = results.slice(0, 30);
+    listEl.innerHTML = top.map(r => {
+      const lbl = r.matched === game.mainCount ? '🎉 Jackpot!' :
+                  r.matched >= 5 ? '⭐ Great match!' :
+                  r.matched >= 3 ? '✅ Good match' : '';
+      return `<div class="match-row">
+        <span class="match-count">${r.matched}/${game.mainCount}</span>
+        <div style="display:flex;gap:.3rem">${r.draw.numbers.map(n =>
+          `<span class="${ballClass(n)} ball-sm" style="${inputs.includes(n)?'':'opacity:0.3'}">${n}</span>`
+        ).join('')}</div>
+        <span class="match-date">${formatDate(r.date)}</span>
+        ${lbl ? `<span class="match-badge">${lbl}</span>` : ''}
+      </div>`;
+    }).join('');
+  }
+}
+
+/* ══ GAME SWITCHING ═════════════════════════════════════════════════════════ */
+
+function switchGame(gameId) {
+  State.game    = gameId;
+  State.histPage = 1;
+
+  // Update body accent class
+  document.body.classList.remove('sfl-active', 'pb-active', 'em-active');
+  if (gameId === 'setforlife')   document.body.classList.add('sfl-active');
+  if (gameId === 'powerball')    document.body.classList.add('pb-active');
+  if (gameId === 'euromillions') document.body.classList.add('em-active');
+
+  // Hero theme class (only sfl gets special hero bg via CSS class; pb handled via body.pb-active)
+  document.getElementById('hero')?.classList.toggle('sfl-theme', gameId === 'setforlife');
+
+  // Header tabs
+  document.querySelectorAll('.game-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.game === gameId);
+  });
+
+  // Hero label
+  const label = document.getElementById('heroGameLabel');
+  if (label) label.textContent = currentGame().name;
+
+  // Show/hide new-game notice
+  renderNewGameNotice();
+
+  // Restart countdown
+  startCountdown();
+
+  // Re-render current section
+  renderHeroBalls();
+  renderCurrentSection();
+  if (State.section === 'checker') buildCheckerInputs();
+}
+
+/** Show a notice banner when a newly launched game has limited data */
+function renderNewGameNotice() {
+  const game = currentGame();
+  let notice = document.getElementById('newGameNotice');
+
+  if (game.isNew) {
+    const draws = game.data.length;
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'newGameNotice';
+      notice.style.cssText = [
+        'background:rgba(239,68,68,0.08)',
+        'border:1px solid rgba(239,68,68,0.25)',
+        'border-radius:14px',
+        'padding:.9rem 1.25rem',
+        'margin-bottom:1.25rem',
+        'font-size:.87rem',
+        'color:#fca5a5',
+        'display:flex',
+        'align-items:center',
+        'gap:.75rem',
+      ].join(';');
+      // Insert before the stat-cards
+      const statsSection = document.getElementById('sectionStats');
+      if (statsSection) statsSection.prepend(notice);
+    }
+    notice.innerHTML = `<span style="font-size:1.2rem">⚡</span>
+      <div><strong style="color:#f87171">Powerball is brand new in the UK!</strong>
+      Launched 21 July 2026. The app currently has <strong>${draws} draw${draws !== 1 ? 's' : ''}</strong>
+      of real data — statistics will improve dramatically over time as more draws take place.
+      Numbers 1–69 · Powerball 1–26 · Draws: Tue, Thu &amp; Sun.</div>`;
+    notice.style.display = 'flex';
+  } else {
+    if (notice) notice.style.display = 'none';
+  }
+}
+
+/* ══ SECTION SWITCHING ══════════════════════════════════════════════════════ */
+
+function switchSection(section) {
+  if (!section) return;
+  State.section = section;
+
+  // Deactivate all sections and buttons
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.section-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+
+  // Find target section element (try ID first, then dataset/lowercase)
+  const cap = capitalize(section);
+  let secEl = document.getElementById(`section${cap}`) ||
+              document.getElementById(`section${section}`) ||
+              document.querySelector(`.content-section[id*="${section}"]`);
+
+  // Find target button element
+  let btnEl = document.getElementById(`btn${cap}`) ||
+              document.getElementById(`btn${section}`) ||
+              document.querySelector(`.section-btn[data-section="${section}"]`);
+
+  if (secEl) secEl.classList.add('active');
+  if (btnEl) {
+    btnEl.classList.add('active');
+    btnEl.setAttribute('aria-selected', 'true');
+  }
+
+  renderCurrentSection();
+}
+
+function renderCurrentSection() {
+  switch (State.section) {
+    case 'stats':       renderStats(); break;
+    case 'generator':   renderGeneratedLines(); break;
+    case 'history':     renderHistory(); break;
+    case 'checker':     buildCheckerInputs(); break;
+    case 'trackrecord': renderTrackRecord(); break;
+  }
+}
+
+function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+/* ══ EVENT LISTENERS ════════════════════════════════════════════════════════ */
+
+function attachEvents() {
+  // Global Event Delegation for Section, Game Tabs, and Strategy Cards (100% fail-safe)
+  document.addEventListener('click', (e) => {
+    // Section tabs
+    const secBtn = e.target.closest('.section-btn');
+    if (secBtn && secBtn.dataset.section) {
+      e.preventDefault();
+      switchSection(secBtn.dataset.section);
+      return;
+    }
+
+    // Game tabs
+    const gameTab = e.target.closest('.game-tab');
+    if (gameTab && gameTab.dataset.game) {
+      e.preventDefault();
+      switchGame(gameTab.dataset.game);
+      return;
+    }
+
+    // Strategy cards (Hot, Cold, Balanced, Smart Mix, Elite Pick)
+    const strategyCard = e.target.closest('.strategy-card');
+    if (strategyCard && strategyCard.dataset.strategy) {
+      e.preventDefault();
+      document.querySelectorAll('.strategy-card').forEach(c => c.classList.remove('active'));
+      strategyCard.classList.add('active');
+      State.strategy = strategyCard.dataset.strategy;
+      renderGeneratedLines(); // <--- INSTANT RE-GENERATION OF NUMBERS!
+      return;
+    }
+
+    // Range buttons (50, 100, All Draws)
+    const rangeBtn = e.target.closest('.range-btn');
+    if (rangeBtn && rangeBtn.dataset.range) {
+      e.preventDefault();
+      document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+      rangeBtn.classList.add('active');
+      State.range = rangeBtn.dataset.range;
+      if (State.section === 'stats') renderStats();
+      return;
+    }
+  });
+
+  // Lines control (auto-regenerate lines when count changes)
+  document.getElementById('linesDown')?.addEventListener('click', () => {
+    if (State.lines > 1) {
+      State.lines--;
+      const el = document.getElementById('linesCount');
+      if (el) el.textContent = State.lines;
+      renderGeneratedLines();
+    }
+  });
+
+  document.getElementById('linesUp')?.addEventListener('click', () => {
+    if (State.lines < 10) {
+      State.lines++;
+      const el = document.getElementById('linesCount');
+      if (el) el.textContent = State.lines;
+      renderGeneratedLines();
+    }
+  });
+
+  // Generate button
+  document.getElementById('generateBtn')?.addEventListener('click', renderGeneratedLines);
+
+  // History search
+  document.getElementById('historySearch')?.addEventListener('input', e => {
+    State.histSearch = e.target.value;
+    State.histPage   = 1;
+    renderHistory();
+  });
+
+  // Checker button
+  document.getElementById('checkBtn')?.addEventListener('click', runChecker);
+}
+
+/* ══ LIVE DATA ══════════════════════════════════════════════════════════════ */
+
+const SERVER_BASE = 'http://localhost:8765';
+const LIVE_GAMES  = ['lotto', 'setforlife', 'euromillions', 'powerball'];
+
+/** Merge live API results into a game's data array (live results win on same date) */
+function mergeLiveResults(gameId, liveResults) {
+  if (!liveResults || !liveResults.length) return;
+  const game = GAMES[gameId];
+  const existingDates = new Set(game.data.map(d => d.date));
+  const newDraws = liveResults.filter(r => !existingDates.has(r.date));
+  // Prepend new draws and re-sort newest-first
+  game.data = [...newDraws, ...game.data].sort((a, b) => b.date.localeCompare(a.date));
+  console.log(`[Live] ${gameId}: merged ${newDraws.length} new draw(s). Total: ${game.data.length}`);
+}
+
+/** Show a persistent data-source badge in the header */
+function setDataStatusBadge(isLive, lastFetched) {
+  let badge = document.getElementById('dataStatusBadge');
+  if (!badge) {
+    badge = document.createElement('div');
+    badge.id = 'dataStatusBadge';
+    badge.style.cssText = [
+      'font-size:0.7rem', 'font-weight:700', 'padding:0.25rem 0.65rem',
+      'border-radius:99px', 'border:1px solid', 'white-space:nowrap',
+      'cursor:default', 'transition:all 0.3s',
+    ].join(';');
+    // Insert after disclaimer badge
+    const disclaimerBadge = document.querySelector('.disclaimer-badge');
+    if (disclaimerBadge) disclaimerBadge.insertAdjacentElement('afterend', badge);
+  }
+  if (isLive) {
+    const dateStr = lastFetched
+      ? new Date(lastFetched).toLocaleDateString('en-GB', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })
+      : 'just now';
+    badge.textContent = `🟢 Live Data · Updated ${dateStr}`;
+    badge.style.color = '#6ee7b7';
+    badge.style.background = 'rgba(16,185,129,0.1)';
+    badge.style.borderColor = 'rgba(16,185,129,0.3)';
+    badge.title = 'Real results fetched from The National Lottery website';
+  } else {
+    badge.textContent = '🟡 Simulated Data · Start server for live results';
+    badge.style.color = '#fde68a';
+    badge.style.background = 'rgba(245,158,11,0.08)';
+    badge.style.borderColor = 'rgba(245,158,11,0.2)';
+    badge.title = 'Server not running — open "Start LottoSense UK.command" for live data';
+  }
+}
+
+/** Try to fetch live results from the local server; silently fall back on failure */
+async function fetchLiveData() {
+  try {
+    // Quick health check first (500ms timeout)
+    const ctrl = new AbortController();
+    const tid   = setTimeout(() => ctrl.abort(), 1500);
+    const check = await fetch(`${SERVER_BASE}/api/status`, { signal: ctrl.signal });
+    clearTimeout(tid);
+    if (!check.ok) throw new Error('Server not ok');
+
+    // Fetch each supported game
+    let anyLive = false;
+    let lastFetched = null;
+
+    for (const gameId of LIVE_GAMES) {
+      try {
+        const resp = await fetch(`${SERVER_BASE}/api/results/${gameId}`);
+        if (!resp.ok) continue;
+        const data = await resp.json();
+        if (data.results && data.results.length) {
+          mergeLiveResults(gameId, data.results);
+          anyLive = true;
+          lastFetched = data.last_fetched || lastFetched;
+        }
+      } catch (e) {
+        console.warn(`[Live] Failed to fetch ${gameId}:`, e.message);
+      }
+    }
+
+    setDataStatusBadge(anyLive, lastFetched);
+    if (anyLive) {
+      // Re-render current view with fresh data
+      renderHeroBalls();
+      renderCurrentSection();
+    }
+  } catch {
+    // Server not running — use simulated data silently
+    setDataStatusBadge(false, null);
+  }
+}
+
+/* ══ TRACK RECORD SECTION ═══════════════════════════════════════════════════ */
+
+function renderTrackRecord() {
+  const game  = currentGame();
+  const draws = game.data;
+  if (!draws || draws.length < 2) return;
+
+  if (typeof TrackRecord === 'undefined') return;
+
+  const records = TrackRecord.getGameTrackRecord(game.id, draws, game);
+  const metrics = TrackRecord.getSummaryMetrics(records);
+
+  // Update summary metric cards
+  document.getElementById('trackTotalDraws').textContent   = metrics.totalDraws;
+  document.getElementById('trackTotalMatches').textContent = metrics.totalMatches;
+  document.getElementById('trackHitRate').textContent      = `${metrics.hitRatePct}%`;
+  document.getElementById('trackBestMatch').textContent    = metrics.bestMatchLabel;
+
+  const elList = document.getElementById('trackRecordList');
+  if (!elList) return;
+
+  if (!records || records.length === 0) {
+    elList.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--text-muted)">No prediction records available yet.</div>`;
+    return;
+  }
+
+  const type = getExtraType(game);
+
+  let html = `<div class="track-records-container">`;
+  records.slice(0, 35).forEach(rec => {
+    const { date, prediction, draw, matchResult } = rec;
+    const { matchedMain, matchedExtra, totalMatches, tierLabel } = matchResult;
+
+    // Render prediction balls
+    const predMainHtml = prediction.main.map(n => {
+      const isMatched = matchedMain.includes(n);
+      const cls = ballClass(n, 'main');
+      return `<span class="${cls} ball-sm ${isMatched ? 'ball-matched-highlight' : ''}" title="Predicted ${n}">${n}</span>`;
+    }).join('');
+
+    const predExtraHtml = renderExtraBalls(prediction.extra, type, 'ball-sm');
+
+    // Render winning draw balls
+    const drawMainHtml = draw.numbers.map(n => {
+      const isMatched = matchedMain.includes(n);
+      const cls = ballClass(n, 'main');
+      return `<span class="${cls} ball-sm ${isMatched ? 'ball-matched-highlight' : ''}" title="Drawn ${n}">${n}</span>`;
+    }).join('');
+
+    const drawExtraVal = draw[game.extraField];
+    const drawExtraHtml = renderExtraBalls(drawExtraVal, type, 'ball-sm');
+
+    const dateStr = formatDate(date);
+
+    html += `
+      <div class="track-record-card ${totalMatches > 0 ? 'has-match' : ''}">
+        <div class="track-card-header">
+          <div class="track-card-date">📅 Draw: <strong>${dateStr}</strong></div>
+          <div class="track-card-tier-badge ${totalMatches > 0 ? 'badge-hit' : 'badge-miss'}">${tierLabel}</div>
+        </div>
+        <div class="track-card-body">
+          <div class="track-line-group">
+            <span class="track-line-label">🤖 AI Prediction:</span>
+            <div class="balls-cell">${predMainHtml}<span class="line-separator"></span>${predExtraHtml}</div>
+          </div>
+          <div class="track-line-group">
+            <span class="track-line-label">🏆 Winning Result:</span>
+            <div class="balls-cell">${drawMainHtml}<span class="line-separator"></span>${drawExtraHtml}</div>
+          </div>
+        </div>
+      </div>`;
+  });
+  html += `</div>`;
+
+  elList.innerHTML = html;
+}
+
+/* ══ INIT ═══════════════════════════════════════════════════════════════════ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  attachEvents();
+  renderHeroBalls();
+  startCountdown();
+  renderStats();          // render immediately with simulated data
+  fetchLiveData();        // then try to upgrade to live data in background
+});
+
+
+
+</script>
 
 </body>
 </html>
