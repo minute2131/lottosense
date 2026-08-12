@@ -30,6 +30,7 @@ const Charts = (() => {
 
   /* ── Frequency Bar Chart ─────────────────────────────────────────────── */
   function renderFrequencyChart(frequencies) {
+    if (typeof Chart === 'undefined') return;
     destroy('freq');
     const canvas = document.getElementById('frequencyChart');
     if (!canvas) return;
@@ -86,6 +87,7 @@ const Charts = (() => {
 
   /* ── Odd vs Even Donut Chart ─────────────────────────────────────────── */
   function renderOddEvenChart(oddEven) {
+    if (typeof Chart === 'undefined') return;
     destroy('oddEven');
     const canvas = document.getElementById('oddEvenChart');
     if (!canvas) return;
@@ -124,6 +126,7 @@ const Charts = (() => {
 
   /* ── High vs Low Donut Chart ─────────────────────────────────────────── */
   function renderHighLowChart(highLow) {
+    if (typeof Chart === 'undefined') return;
     destroy('highLow');
     const canvas = document.getElementById('highLowChart');
     if (!canvas) return;
